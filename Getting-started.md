@@ -2,7 +2,7 @@
 - Install latest dev build of [metamod](https://www.sourcemm.net/downloads.php?branch=dev). (Tested with build 1130) - On linux you may have to delete metamod's 64bit files.
 - Install latest dev build of [sourcemod](https://www.sourcemod.net/downloads.php?branch=dev). (Tested with build 6562)
 - Install latest [DHooks with detour support](https://github.com/peace-maker/DHooks2/releases) extension.
-- Copy folders from this repository into sourcemod.
+- Download and copy folders from this repository into your sourcemod directory.
 
 At this point you can jump in and play supported maps in coop.
 
