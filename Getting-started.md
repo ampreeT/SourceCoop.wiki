@@ -4,6 +4,16 @@
 - Install latest [DHooks with detour support](https://github.com/peace-maker/DHooks2/releases) extension.
 - Copy folders from this repository into sourcemod.
 
+At this point you can jump in and play supported maps in coop.
+
+Currently, almost all Earthbound levels are playable. Xen will be ported _SOON_.
+
+### Server settings recommendations
+
+Playing with mp_teamplay 1 is recommended as this allows lag-free noblock.
+
+No extra configuration is required.
+
 ## Customizing
 The following convars are available:
 - sm_coop_enabled - Sets if coop is enabled on coop maps
