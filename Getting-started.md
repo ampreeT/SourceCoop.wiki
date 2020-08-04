@@ -6,7 +6,7 @@
 
 At this point you can jump in and play supported maps in coop.
 
-Currently, almost all Earthbound levels are playable. Xen will be ported _SOON_.
+Currently, all Earthbound levels are playable. Xen will be ported _SOON_.
 
 ### Server settings recommendations
 
