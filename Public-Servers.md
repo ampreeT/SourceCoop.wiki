@@ -17,3 +17,7 @@ To play on this server, type `connect 165.227.114.227:27021` into console.
 
 Run by Alienmario, this server uses settings more in line with slow casual playthroughs and is the official test server for SourceCoop.  
 To play on this server, type `connect 176.57.158.149` into console.
+
+
+
+[A complete list of all servers can be found here.](https://www.gametracker.com/search/?search_by=server_variable&search_by2=sourcecoop_version&query=&loc=_all&sort=&order=)
