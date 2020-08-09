@@ -5,3 +5,5 @@ Since not everyone may like all the extra functionality this project provides, o
 > Enables thirdperson via `!thirdperson` chat command, `thirdperson` command or coop menu. Beware that for this to work, it enables cheats on the client, but not the server, so it should be relatively safe for coop setting. Also has a enable cvar called `sourcecoop_thirdperson_enabled`.
 * Scoring
 > Gives players score for killing NPCs in the scoreboard and shows who killed who.
+* SkipIntroVote
+> As the name indicates, adds a `!skipintro` chat command that launches a vote for skipping the Inbound chapter.
