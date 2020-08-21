@@ -1,10 +1,13 @@
-The plugin arranges each feature in one of 2 categories - `Always on` or `COOP Mode`.
+The plugin's features are arranged in one of 2 categories - `Always on` or `COOP Mode`.
 
-## Always On features
-These are always enabled as long as the plugin is running. They consist of crash/non-interfering fixes.
+## Always On features & fixes
+These are always enabled as long as the plugin is running. They consist mainly of crash fixes.
 
 * Fixed a crash on Pickup_ForcePlayerToDropThisObject
-
+* Scripted scenes now filter for all players
+* Fixed sniper's crashing upon its first tick of running
+* Fixed scientists crash when seeing a non-friendly
+* Fixed NPCs not being able to shoot with anything but the shotgun
 
 ## COOP Mode features
 These are enabled as long as `sourcecoop_enabled` convar is set to 1, and the current map is coop (e.g. maps that have an edt file).
@@ -13,10 +16,11 @@ These are enabled as long as `sourcecoop_enabled` convar is set to 1, and the cu
 * Prop pickup
 * Sprinting with viewmodel animations
 * HEV sounds
+* Prevention of crash caused by round restarts
 
 #### Togglable coop features
 
-These features can be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of these commands can simply be put in server.cfg to load every time.
+These features can be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of these commands can simply be put in server.cfg to load on each mapchange.
 
 > `ALLOW_FLASHLIGHT` Re-Enables flashlight  
 > Default: ON
@@ -39,3 +43,11 @@ These features can be toggled with a command. The syntax is `sourcecoop_ft <FEAT
 #### Coop features editable by convars
 * Respawn time -> `sourcecoop_respawntime`
 * Forced team in teamplay -> `sourcecoop_team`
+
+#### EDT features
+* Checkpoint system
+* Advanced entity editing system
+* Conditions system with the ability to read engine globals
+* Delayed mapchange and delayed map start system
+* Console commands/convars
+* Support for various map intros
