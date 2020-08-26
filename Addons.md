@@ -7,6 +7,8 @@ Since not everyone may like all the extra functionality this project provides, o
 > Gives players score for killing NPCs in the scoreboard and shows who killed who.
 * SkipIntroVote
 > As the name indicates, adds a `!skipintro` chat command that launches a vote for skipping the Inbound chapter.
+* Killsounds
+> Plays a confirmation sound after killing a NPC. Players can individually toggle this in coop menu.
 # Third party addons
 We recommend the following plugins to run alongside SourceCoop.
 * [Crashed Map Recovery](https://forums.alliedmods.net/showthread.php?p=889196)
