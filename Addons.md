@@ -9,6 +9,16 @@ Since not everyone may like all the extra functionality this project provides, o
 > As the name indicates, adds a `!skipintro` chat command that launches a vote for skipping the Inbound chapter.
 * Killsounds
 > Plays a confirmation sound after killing a NPC. Players can individually toggle this in coop menu.
+* Difficulty
+> Provides NPC difficulty scaling (damage dealt and damage received), convars:  
+`sourcecoop_difficulty` Sets the difficulty - from 0 (base difficulty) and infinitely up.  
+`sourcecoop_difficulty_auto` Toggles dynamically changing difficulty level based on number of players.  
+`sourcecoop_difficulty_auto_min` When automatic difficulty is enabled, this is the difficulty at 1 player.  
+`sourcecoop_difficulty_auto_max` When automatic difficulty is enabled, this is the difficulty at max players.  
+`sourcecoop_difficulty_announce` Toggles announcing changes in difficulty.  
+`sourcecoop_difficulty_ignoredmgto` List of classnames where player->npc damage is exempt from difficulty scaling. Separated by semicolon.  
+`sourcecoop_difficulty_ignoredmgfrom` List of classnames where npc->player damage is exempt from difficulty scaling. Separated by semicolon.
+
 # Third party addons
 We recommend the following plugins to run alongside SourceCoop.
 * [Crashed Map Recovery](https://forums.alliedmods.net/showthread.php?p=889196)
