@@ -82,3 +82,6 @@ These are always enabled as long as the plugin is running. They consist mainly o
 * Prevented ai_script_conditions crash
 * Fixed ai_goal_* entities
 * Fixed func_rotating entity's "Bad SetLocalAngles" error
+
+## Addon features
+Addons and their configuration are described in the [addons page](https://github.com/ampreeT/SourceCoop/wiki/Addons).
