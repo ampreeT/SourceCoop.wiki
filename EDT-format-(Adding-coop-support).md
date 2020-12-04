@@ -24,3 +24,6 @@ To be detailed..
 - Put spawn points on the floor (in hammer place info_target for getting position, in game use cl_showpos 1). Players must touch spawn items on the first frame of first teleport, if there are any to pick up.
 - Use correct base class for new configs, put repetitive properties in base class
 - Use "flags" block for modifying spawnflags when you only want to toggle some flags
+
+## Dumping map entities
+The entity list for current map can be dumped to a file with `sc_dump`.
