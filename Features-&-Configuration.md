@@ -91,7 +91,7 @@ Since not everyone may like all the extra functionality this project provides, o
 
 * Thirdperson
 > Enables thirdperson via `!thirdperson` chat command, `thirdperson` command or coop menu. Beware that for this to work, it enables cheats on the client, but not the server, so it should be relatively safe for coop setting. It also has a enable convar called `sourcecoop_thirdperson_enabled`.  
-> As of BM 1.5, using thirdperson glitches some weapon animations due to prediction, thus it's no longer recommended to use.
+> **As of BM 1.5, using thirdperson glitches some weapon animations due to prediction, thus it's no longer recommended to use.**
 * Scoring
 > Gives players score for killing NPCs in the scoreboard and shows who killed who.
 * Voting
