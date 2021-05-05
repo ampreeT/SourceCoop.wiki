@@ -16,7 +16,7 @@ These are only enabled on coop maps (e.g. maps that have an edt file) and as lon
 
 #### Togglable coop features
 
-These features can additionally be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of these commands can simply be put in server.cfg to load on each mapchange.
+These features can additionally be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of these commands can simply be put in server.cfg, which will load on each mapchange and override the map's defaults.
 
 > `ALLOW_FLASHLIGHT` Re-Enables flashlight.  
 > Default: ON
@@ -42,9 +42,9 @@ These features can additionally be toggled with a command. The syntax is `source
 > `SHOW_WELCOME_MESSAGE` Shows players a greeting message with basic plugin info.  
 > Default: ON
 
-#### Convar based coop features
+#### Configuration convars
 These can be modified in server.cfg as well.
-> `sourcecoop_respawntime` Set player respawn time in seconds. (Cannot be used to extend respawn time).  
+> `sourcecoop_respawntime` Sets player respawn time in seconds. (This can only be used for making respawn times quicker, not longer). Set to 0 to disable.  
 > Default: 2.0
 
 > `sourcecoop_team` Sets which team to use in TDM mode. Valid values are "marines" or "scientist". Any other values will assume the server will handle it (not recommended).  
@@ -59,8 +59,11 @@ These can be modified in server.cfg as well.
 > `sourcecoop_end_wait_factor` Controls how much the number of finished players increases the changelevel timer speed. 1.0 means full, 0 means none (timer will run full length).  
 > Default: 1.0
 
+> `sourcecoop_homemap` The map to return to after finishing a campaign/map.  
+> Default:
+
 ## Always On features & fixes
-These are always enabled as long as the plugin is running. They consist mainly of crashfixes and game functionality patches.
+These are always enabled as long as the plugin is running and consist mainly of crashfixes and game functionality patches.
 
 * Scripted scenes now filter for all players
 * Fixed a crash on Pickup_ForcePlayerToDropThisObject
@@ -83,5 +86,30 @@ These are always enabled as long as the plugin is running. They consist mainly o
 * Fixed ai_goal_* entities
 * Fixed func_rotating entity's "Bad SetLocalAngles" error
 
-## Addon features
-Addons and their configuration are described in the [addons page](https://github.com/ampreeT/SourceCoop/wiki/Addons).
+# Addons
+Since not everyone may like all the extra functionality this project provides, or wants to use their own solution, we have split extra functionality to their separate plugins.
+
+* Thirdperson
+> Enables thirdperson via `!thirdperson` chat command, `thirdperson` command or coop menu. Beware that for this to work, it enables cheats on the client, but not the server, so it should be relatively safe for coop setting. It also has a enable convar called `sourcecoop_thirdperson_enabled`.  
+> As of BM 1.5, using thirdperson glitches some weapon animations due to prediction, thus it's no longer recommended to use.
+* Scoring
+> Gives players score for killing NPCs in the scoreboard and shows who killed who.
+* Voting
+> As the name indicates, provides specific voting functionality via coop menu and chat commands - `/skipintro`, `/changemap`. The vote map list is automatically built from available .edt config files. The list can be manually reloaded with `sc_reload_maps` or can be set to reload on mapchange with `sourcecoop_voting_autoreload 1`
+* Killsounds
+> Plays a confirmation sound after killing a NPC. Players can individually toggle this in coop menu.
+* Difficulty
+> Provides NPC difficulty scaling (damage dealt and damage received), convars:  
+`sourcecoop_difficulty` Sets the difficulty - from 0 (base difficulty) and up.  
+`sourcecoop_difficulty_auto` Sets automatic difficulty mode. -1 disables. 0 balances difficulty between min and max convars. Values above 0 set the difficulty increment per player, ignoring the min and max cvars.  
+`sourcecoop_difficulty_auto_min` When automatic difficulty mode is set to 0, this is the difficulty at 1 player.  
+`sourcecoop_difficulty_auto_max` When automatic difficulty mode is set to 0, this is the difficulty at max players.  
+`sourcecoop_difficulty_announce` Toggles announcing changes in difficulty.  
+`sourcecoop_difficulty_ignoredmgto` List of classnames where player->npc damage is exempt from difficulty scaling. Separated by semicolon.  
+`sourcecoop_difficulty_ignoredmgfrom` List of classnames where npc->player damage is exempt from difficulty scaling. Separated by semicolon.
+
+# Third party addons
+We recommend the following plugins to run alongside SourceCoop.
+* [Crashed Map Recovery](https://forums.alliedmods.net/showthread.php?p=889196)
+* [Connect Announce](https://forums.alliedmods.net/showthread.php?t=77306)
+* [BM Spectator list](https://forums.alliedmods.net/showthread.php?p=2727987)
