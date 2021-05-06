@@ -18,29 +18,31 @@ These are only enabled on coop maps (e.g. maps that have an edt file) and as lon
 
 These features can additionally be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of these commands can simply be put in server.cfg, which will load on each mapchange and override the map's defaults.
 
-> `ALLOW_FLASHLIGHT` Re-Enables flashlight.  
-> Default: ON
-
 > `FIRSTPERSON_DEATHCAM` Re-Enables first person death camera.  
-> Default: ON
 
 > `HEV_SOUNDS` Re-Enables HEV sounds  
-> Default: ON
 
 > `INSTANCE_ITEMS` Instances pickup items and weapons for each player. They disappear once picked up, and 'respawn' along with the player.  
-> Default: OFF, but enabled for Black Mesa campaign via EDT.
+
+> `INSTANCE_ITEMS_NORESET` If enabled, won't 'respawn' picked up items after death.  
+
+> `KEEP_EQUIPMENT` Makes players spawn with previously picked up equipment (suit, weapons)  
+
+> `STRIP_DEFAULT_EQUIPMENT`  
+
+> `STRIP_DEFAULT_EQUIPMENT_KEEPSUIT`  
+
+> `DISABLE_CANISTER_DROPS` Disables the drops when players die in multiplayer
 
 > `NO_TELEFRAGGING` Prevents teleporting props and players from slaying other players.  
-> Default: ON
 
 > `NO_FRIENDLYFIRE` Prevents player-player friendly fire.  
-> Default: ON
 
 > `NOBLOCK` Prevents player-player collisions. (Needs mp_teamplay 1 for smoothness)  
-> Default: ON
 
 > `SHOW_WELCOME_MESSAGE` Shows players a greeting message with basic plugin info.  
-> Default: ON
+
+> `AUTODETECT_MAP_END` Detects singleplayer map endings based on point_clientcommand and changes the map. See sourcecoop_homemap below.
 
 #### Configuration convars
 These can be modified in server.cfg as well.
@@ -65,6 +67,7 @@ These can be modified in server.cfg as well.
 ## Always On features & fixes
 These are always enabled as long as the plugin is running and consist mainly of crashfixes and game functionality patches.
 
+* Re-Enabled flashlight, so it can be toggled with mp_flashlight convar
 * Scripted scenes now filter for all players
 * Fixed a crash on Pickup_ForcePlayerToDropThisObject
 * Fixed scientists NPC crash when seeing a non-friendly
