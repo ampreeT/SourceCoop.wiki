@@ -4,15 +4,13 @@ The plugin's features are arranged in one of 2 categories - `COOP Mode` and `Alw
 These are only enabled on coop maps (e.g. maps that have an edt file) and as long as `sourcecoop_enabled` convar is set to 1.
 
 * Re-Enabled prop pickup
-* Re-Enabled sprinting with viewmodel animations
+* Re-Enabled sprinting
 * Re-Enabled physics for pickup items/weapons
 * Prevented a crash caused by round restarts
 * Blocked multiplayer announcer VO
 * Automatic reset of global states when map change is triggered externally
 * Snark nests can only explode once
 * Fixed and enhanced changelevel triggers
-* Disabled player spawned canister drops
-* Disabled default multiplayer spawn equipment
 
 #### Togglable coop features
 
@@ -95,12 +93,18 @@ Since not everyone may like all the extra functionality this project provides, o
 * Thirdperson
 > Enables thirdperson via `!thirdperson` chat command, `thirdperson` command or coop menu. Beware that for this to work, it enables cheats on the client, but not the server, so it should be relatively safe for coop setting. It also has a enable convar called `sourcecoop_thirdperson_enabled`.  
 > **As of BM 1.5, using thirdperson glitches some weapon animations due to prediction, thus it's no longer recommended to use.**
+
 * Scoring
-> Gives players score for killing NPCs in the scoreboard and shows who killed who.
+> Gives players score for killing NPCs in the scoreboard and shows who killed who.  
+> Scoring display can be individually toggled in coop menu, which is saved in cookies. The default can be set by convar `sourcecoop_killfeed_default`.
+
 * Voting
-> As the name indicates, provides specific voting functionality via coop menu and chat commands - `/skipintro`, `/changemap`. The vote map list is automatically built from available .edt config files. The list can be manually reloaded with `sc_reload_maps` or can be set to reload on mapchange with `sourcecoop_voting_autoreload 1`
+> As the name indicates, provides specific voting functionality via coop menu and chat commands - `/skipintro`, `/changemap`. The vote map list is automatically built from available .edt config files. The list can be manually reloaded with `sc_reload_maps` or can be set to reload on mapchange with `sourcecoop_voting_autoreload 1` (this however prolongs mapchanges due to file scanning)
+
 * Killsounds
-> Plays a confirmation sound after killing a NPC. Players can individually toggle this in coop menu.
+> Plays a confirmation sound after killing a NPC.  
+> Killsounds can be individually toggled in coop menu, which is saved in cookies. The default can be set by convar `sourcecoop_ks_default`.
+
 * Difficulty
 > Provides NPC difficulty scaling (damage dealt and damage received), convars:  
 `sourcecoop_difficulty` Sets the difficulty - from 0 (base difficulty) and up.  
