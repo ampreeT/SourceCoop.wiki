@@ -13,9 +13,10 @@ To play on this server, type `connect 165.227.114.227:27021` into console.
 
 ### SourceCoop Official [EU]
 
+[![](https://cache.gametracker.com/server_info/49.12.103.55:27015/b_560_95_1.png)](https://www.gametracker.com/server_info/49.12.103.55:27015/)
+
 Run by Alienmario, is the official test server for SourceCoop.  
 To play on this server, type `connect 49.12.103.55:27015` into console.
-
 
 
 [A complete list of all servers can be found here.](https://www.gametracker.com/search/?search_by=server_variable&search_by2=sourcecoop_version&query=&loc=_all&sort=&order=)
