@@ -21,8 +21,8 @@ To be detailed..
 
 ### Tips
 - Match entities by targetname and/or classname, use hammerid as last resort (although it is in many cases unavoidable)
-- Put spawn points on the floor (in hammer place info_target for getting position, in game use cl_showpos 1). Players must touch spawn items on the first frame of first teleport, if there are any to pick up.
-- Use correct base class for new configs, put repetitive properties in base class
+- Put spawn points on the floor. Most point entities in hammer won't show correct origin, this can be circumvented by placing a info_target. To get your position in-game, use cl_showpos 1.
+- Use correct base for new configs and put repetitive functionality in a upper base config
 - Use "flags" block for modifying spawnflags when you only want to toggle some flags
 
 ## Dumping map entities
