@@ -1,7 +1,7 @@
 The plugin's features are arranged in one of 2 categories - `COOP Mode` and `Always on`.
 
 ## COOP Mode features
-These are only enabled on coop maps (e.g. maps that have an edt file) and as long as `sourcecoop_enabled` convar is set to 1.
+These are only enabled on coop maps (e.g. maps that have an edt file).
 
 * Re-Enabled prop pickup
 * Re-Enabled sprinting
@@ -14,7 +14,7 @@ These are only enabled on coop maps (e.g. maps that have an edt file) and as lon
 
 #### Togglable coop features
 
-These features can additionally be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of these commands can simply be put in server.cfg, which will load on each mapchange and override the map's defaults.
+These features can additionally be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of a commands can simply be put in server.cfg, which will load on each mapchange and override the map's defaults. Default maps already come pre-configured, so this configuration is optional.
 
 > `FIRSTPERSON_DEATHCAM` Re-Enables first person death camera.  
 
@@ -63,7 +63,7 @@ These can be modified in server.cfg as well.
 > Default:
 
 ## Always On features & fixes
-These are always enabled as long as the plugin is running and consist mainly of crashfixes and game functionality patches.
+These are always enabled as long as the plugin is running and consist mainly of crash-fixes and game functionality patches.
 
 * Re-Enabled flashlight, so it can be toggled with mp_flashlight convar
 * Scripted scenes now filter for all players
@@ -72,7 +72,7 @@ These are always enabled as long as the plugin is running and consist mainly of 
 * Fixed NPCs not being able to shoot with anything but the shotgun
 * Fixed friendly NPCs not triggering 'player ally only' triggers
 * Fixed UpdateEnemyMemory input when targeting a player
-* Fixed NPCs not pushing players away from their scripted path, resulting in stuckage
+* ~~Fixed NPCs not pushing players away from their scripted path, resulting in stuckage~~
 * Fixed Gargantua NPC 'ChasePlayer' input
 * Fixed Ichtyosair NPC crash
 * Fixed Sniper NPC server and client crash
@@ -88,7 +88,7 @@ These are always enabled as long as the plugin is running and consist mainly of 
 * Fixed func_rotating entity's "Bad SetLocalAngles" error
 
 # Addons
-Since not everyone may like all the extra functionality this project provides, or wants to use their own solution, we have split extra functionality to their separate plugins.
+Since not everyone may enjoy all the extra functionality this project provides, or wants to use their own solution, we have split extra functionality to their separate plugins.
 
 * Thirdperson
 > Enables thirdperson via `!thirdperson` chat command, `thirdperson` command or coop menu. Beware that for this to work, it enables cheats on the client, but not the server, so it should be relatively safe for coop setting. It also has a enable convar called `sourcecoop_thirdperson_enabled`.  
