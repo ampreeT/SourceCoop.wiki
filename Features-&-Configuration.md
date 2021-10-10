@@ -50,6 +50,9 @@ These can be modified in server.cfg as well.
 > `sourcecoop_team` Sets which team to use in TDM mode. Valid values are "marines" or "scientist". Any other values will assume the server will handle it (not recommended).  
 > Default: scientist
 
+> `sourcecoop_disable_teamselect` Whether to skip the team select screen and spawn in instantly.  
+> Default: 1
+
 > `sourcecoop_start_wait_period` The max number of seconds to wait since first player spawned in to start the map. The timer is skipped when all players enter the game.  
 > Default: 15.0
 
@@ -61,6 +64,9 @@ These can be modified in server.cfg as well.
 
 > `sourcecoop_homemap` The map to return to after finishing a campaign/map.  
 > Default:
+
+> `sourcecoop_debug` Sets debug logging options    
+> Default: 0
 
 ## Always On features & fixes
 These are always enabled as long as the plugin is running and consist mainly of crash-fixes and game functionality patches.
