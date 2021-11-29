@@ -40,7 +40,9 @@ These features can additionally be toggled with a command. The syntax is `source
 
 > `SHOW_WELCOME_MESSAGE` Shows players a greeting message with basic plugin info.  
 
-> `AUTODETECT_MAP_END` Detects singleplayer map endings based on point_clientcommand entity and changes the map. At first, checks if sourcecoop_homemap is set (see below), then checks if nextmap is set. If none are set, does nothing.
+> `AUTODETECT_MAP_END` Detects singleplayer map endings based on point_clientcommand entity and changes the map. At first, checks if sourcecoop_homemap is set (see below), then checks if nextmap is set. If none are set, does nothing.  
+
+> `CHANGELEVEL_FX` Show visual effects (spawn particles) at level change locations.
 
 #### Configuration convars
 These can be modified in server.cfg as well.
