@@ -14,7 +14,7 @@ These are only enabled on coop maps (e.g. maps that have an edt file).
 
 #### Togglable coop features
 
-These features can additionally be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of a commands can simply be put in server.cfg, which will load on each mapchange and override the map's defaults. Default maps already come pre-configured, so this configuration is optional.
+These features can additionally be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of these commands can simply be put in server.cfg, which will load on each mapchange and override the map's defaults. Included map scripts already come pre-configured, so this configuration is optional.
 
 > `FIRSTPERSON_DEATHCAM` Re-Enables first person death camera.  
 
