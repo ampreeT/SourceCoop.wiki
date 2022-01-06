@@ -108,7 +108,7 @@ Since not everyone may enjoy all the extra functionality this project provides, 
 > Scoring display can be individually toggled in coop menu, which is saved in cookies. The default can be set by convar `sourcecoop_killfeed_default`.
 
 * Voting
-> As the name indicates, provides specific voting functionality via coop menu and chat commands - `/skipintro`, `/changemap`. The vote map list is automatically built from available .edt config files. The list can be manually reloaded with `sc_reload_maps` or can be set to reload on mapchange with `sourcecoop_voting_autoreload 1` (this however prolongs mapchanges due to file scanning)
+> As the name indicates, provides specific voting functionality via coop menu and chat commands - `/skipintro`, `/changemap`, `/restartmap`. The vote map list is automatically built from available .edt config files. The list can be manually reloaded with `sc_reload_maps` or can be set to reload on mapchange with `sourcecoop_voting_autoreload 1` (this however prolongs mapchanges due to file scanning)
 
 * Killsounds
 > Plays a confirmation sound after killing a NPC.  
