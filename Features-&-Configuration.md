@@ -81,7 +81,8 @@ These are always enabled as long as the plugin is running and consist mainly of 
 * Fixed friendly NPCs not triggering 'player ally only' triggers
 * Fixed UpdateEnemyMemory input when targeting a player
 * ~~Fixed NPCs not pushing players away from their scripted path, resulting in stuckage~~
-* Fixed Gargantua NPC 'ChasePlayer' input
+* Fixed Gargantua 'ChasePlayer' input
+* Fixed Gargantua performance issues
 * Fixed Ichtyosair NPC crash
 * Fixed Sniper NPC server and client crash
 * Fixed XenTurret NPC crash
