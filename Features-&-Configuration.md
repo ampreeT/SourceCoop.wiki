@@ -46,7 +46,7 @@ These features can additionally be toggled with a command. The syntax is `source
 
 #### Configuration convars
 These can be modified in server.cfg as well.
-> `sourcecoop_respawntime` Sets player respawn time in seconds. (This can only be used for making respawn times quicker, not longer). Set to 0 to disable.  
+> `sourcecoop_respawntime` Sets player respawn time in seconds. This can only be used for making respawn times quicker, not longer. Set to 0 to use the game's default.  
 > Default: 2.0
 
 > `sourcecoop_team` Sets which team to use in TDM mode. Valid values are "marines" or "scientist". Any other values will assume the server will handle it (not recommended).  
