@@ -4,4 +4,4 @@
 2. Create an edt file for your map. This will let the mod know, that it's a coop map. It's easiest to start with the provided sample.
 You can keep adding to it during the development of your map, or leave it as is.
 3. Once you are ready to publish the map, pack the edt file in. We recommend Compile Pal, it's an amazing tool that can compile your map as a bonus, and much more.
-4. Remove or move the edt file and run the map to verify it still works when with the packed edt.
+4. Remove or move the edt file and run the map to verify it still works with the packed edt.
