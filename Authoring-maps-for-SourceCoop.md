@@ -14,8 +14,7 @@ Direct Link:
 
 #### II. Create an .edt file for your map.
 This will let the mod know, that it's a coop map.
-* It's easiest to start with the provided [sample](../blob/master/data/srccoop/samples/new_multiplayer_map.edt).
-* Save it as "Black mesa/bms/maps/**_your_map_name_**.edt".
+* It's easiest to start with the provided [sample](../blob/master/data/srccoop/samples/new_multiplayer_map.edt). Save it as "Black mesa/bms/maps/**_your_map_name_**.edt".
 * Edit "chapter" with the name you want your map to be displayed as. If you're making a multi-chapter campaign, you may also edit "campaign".
 * You can keep adding to it during the development of your map, or leave it as is.
 
