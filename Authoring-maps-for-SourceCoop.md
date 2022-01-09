@@ -5,7 +5,7 @@ Perhaps you'd like to have your levels hosted on a server, so you don't have to 
 **We've got you covered.**
 
 # Getting started
-#### I. Install SourceCoop in your game directory. 
+* #### Install SourceCoop in your game directory. 
 The steps are identical to a typical installation on a [server](https://steamcommunity.com/sharedfiles/filedetails/?id=2200247356). The only difference is, you'll be using your game instead.
 1. Download build 1133 of Metamod:Source.
 Direct Link:
@@ -18,38 +18,44 @@ Direct Link:
 4. Download [SourceCoop](https://github.com/ampreeT/SourceCoop/releases/latest)
 5. Extract all downloaded archives under "Black Mesa/bms".
 
-#### II. Create an .edt file for your map.
+* #### Create an .edt file for your map.
 This will let the mod know, that it's a co-op map.
 * It's easiest to start with the provided [sample](../blob/master/data/srccoop/samples/new_multiplayer_map.edt). Save it as "Black mesa/bms/maps/**_your_map_name_**.edt".
 * Edit "chapter" with the name you want your map to be displayed as. If you're making a multi-chapter campaign, you may also edit "campaign".
 * You can keep adding to it during the development of your map, or leave it as is.
 
 # Developing
-#### Launching the map
+* #### Launching the map
 SourceCoop requires running in multiplayer mode. To do this, open the console and execute following:
 * `disconnect` - will stop any background maps so we're allowed to change maxplayers
 * `maxplayers 2` - tells the game to start maps in multiplayer mode
 * `map <your_map_name>` - starts the map
 
-You may also add `maxplayers 2` to your game configs, so you don't have to do this repeatedly.
+If your map has started and you see SourceCoop messages in chat or console, everything is fine. Otherwise, you might have done something incorrectly.
+
+You may also automate this:
++ In launch options / Hammer / CompilePal configs:
+    * With old UI: `-oldgameui -dev +maxplayers 2`
+    * With new UI: `-dev +maxplayers 2`
+
+_Adding -dev to launch options prevents background maps from loading, which, in multiplayer, can lead to unforseen consequences._
 
 # Publishing
-#### III. Pack the .edt file to your .bsp file.
+* #### Pack the .edt file to your .bsp file.
 Once you are ready to publish the map, pack the .edt file in. We recommend [Compile Pal](https://github.com/ruarai/CompilePal), it's an amazing tool that can compile your map as a bonus, and much more.
 
-Below is a guide for packing an .edt file to a .bsp file:
-1. Click "ADD MAP" button and choose your map's .vmf.
-2. Choose "Normal" preset at the preset selector column. You can use any other preset depending on your needs.
-3. Click "ADD" button at the process selector and choose "PACK" by double-clicking it.
+Below is a guide for packing an .edt file to a .bsp file using Compile Pal:
+1. Select a config on the left side that you want to use.
+2. Click "ADD" button at the process selector and choose "PACK" by double-clicking it.
 4. Now choose "PACK" at the process selector and click "Add" button at parameters box.
-5. Choose "Include" by double-clicking it. This parameter will be added to "PACK" parameters box.
-6. Click "..." button at "VALUE" column of "Include" parameter. Choose your .edt file. NOTE: Your .edt file should be under "Black Mesa\bms\maps". DO NOT put here your .vmf file or you will not get packed .bsp file.
-7. Click "Compile" button at Compile Pal bottom right corner. After compilation is finished, you can find your packed .bsp file at "Black Mesa\bms\maps".
+5. Choose "Include" by double-clicking it.
+6. Click "..." button at "VALUE" column. Choose your .edt file. It must be under the game's maps folder in order for Compile Pal to fixup the path.
+7. Click the compile button. Your map will be packed with found custom content and the config file. You can customize this further by adding more parameters.
 
-#### IV. Check that you've packed it right
+[[images/compilepal_pack.png]]
+
+* #### Check that you've packed it right
 Remove or move the .edt file from "Black Mesa\bms\maps" and start the map normally.
-
-If your map has started and you see SourceCoop messages in chat or console, everything is fine. Otherwise, you might have done something incorrectly.
 
 ## Workshop vs server hosting (Important!)
 ### Workshop
@@ -66,3 +72,6 @@ There are 3 possible solutions to this:
 Publish your map on any website, for example [Gamebanana](https://gamebanana.com/mods/cats/5991). Server operators can then easily download the map, manually update it and host it on their own fast-download server. You must version your map for all updates you publish. You can't pack custom content inside .vpk. You must pack it inside .bsp, since only it is downloaded to players.
 
 **Advantages**: players automatically download the map and don't have to subscribe to workshop items before connecting.
+
+# Related links:
+http://cdn.akamai.steamstatic.com/steam/apps/362890/manuals/bms_workshop_guide.pdf?t=1457150783
