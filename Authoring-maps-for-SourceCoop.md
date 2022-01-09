@@ -5,7 +5,7 @@ Perhaps you'd like to have your levels hosted on a server, so you don't have to 
 **We've got you covered.**
 
 # Getting started
-* #### Install SourceCoop in your game directory. 
+#### Install SourceCoop to your game directory. 
 The steps are identical to a typical installation on a [server](https://steamcommunity.com/sharedfiles/filedetails/?id=2200247356). The only difference is, you'll be using your game instead.
 1. Download build 1133 of Metamod:Source.
 Direct Link:
@@ -20,14 +20,14 @@ Direct Link:
 
 > _Tip: to uninstall, just delete the addons folder._
 
-* #### Create an .edt file for your map.
+#### Create an .edt file for your map.
 This will let the mod know, that it's a co-op map.
 * It's easiest to start with the provided [sample](../blob/master/data/srccoop/samples/new_multiplayer_map.edt). Save it as "Black mesa/bms/maps/**_your_map_name_**.edt".
 * Edit "chapter" with the name you want your map to be displayed as. If you're making a multi-chapter campaign, you may also edit "campaign".
 * You can keep adding to it during the development of your map, or leave it as is.
 
 # Developing
-* #### Launching the map
+#### Launching the map
 SourceCoop requires running in multiplayer mode. To do this, open the console and execute following:
 * `disconnect` - will stop any background maps so we're allowed to change maxplayers
 * `maxplayers 2` - tells the game to start maps in multiplayer mode
@@ -43,7 +43,7 @@ You may also automate this:
 > _Adding -dev to launch options prevents background maps from loading, which, in multiplayer, can lead to unforseen consequences._
 
 # Publishing
-* #### Pack the .edt file to your .bsp file.
+#### Pack the .edt file to your .bsp file.
 Once you are ready to publish the map, pack the .edt file in. We recommend [Compile Pal](https://github.com/ruarai/CompilePal), it's an amazing tool that can compile your map as a bonus, and much more.
 
 Below is a guide for packing an .edt file to a .bsp file using Compile Pal:
@@ -56,7 +56,7 @@ Below is a guide for packing an .edt file to a .bsp file using Compile Pal:
 
 [[images/compilepal_pack.png]]
 
-* #### Check that you've packed it right
+#### Check that you've packed it right
 Remove or move the .edt file from "Black Mesa\bms\maps" and start the map normally.
 
 ## Workshop vs server hosting (Important!)
