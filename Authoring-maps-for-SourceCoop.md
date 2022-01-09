@@ -57,7 +57,7 @@ The workshop support for servers in Black Mesa is limited. It is possible for th
 There are 3 possible solutions to this:
 * **Discouraged!**
 ~~Version your map with each workshop update. Your map will still be downloaded very slowly and any content you pack inside .vpk will be lost, since only .bsp is downloaded.~~
-* Rely on the workshop kicker addon we include with SourceCoop. This kicks players who are missing the map, even before they begin downloading it, and shows a custom message that server operators can customize. This allows them to point to a collection they're running for the player to manually subscibe to.
+* Rely on the workshop kicker addon we include with SourceCoop. This kicks players who are missing the map, even before they begin downloading it, and shows a custom message that server operators can customize. This allows them to point to a collection they're running that the player has to manually subscribe to.
 * Do not host your map on the Workshop. This brings us to the next section.
 
 The main advantage of workshop hosting is download speed, saved server bandwidth, ease of use server side, and ability to pack custom content in .VPKs
