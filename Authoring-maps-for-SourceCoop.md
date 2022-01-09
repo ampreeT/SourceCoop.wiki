@@ -51,18 +51,18 @@ Remove or move the .edt file from "Black Mesa\bms\maps" and start the map normal
 
 If your map has started and you see SourceCoop messages in chat or console, everything is fine. Otherwise, you might have done something incorrectly.
 
-## Workshop vs server hosting
+## Workshop vs server hosting (Important!)
 ### Workshop
 The workshop support for servers in Black Mesa is limited. It is possible for the server to automatically download and update its workshop items. However, it can't force players to subscribe to them. They would, if at all, attempt to very slowly download the map directly from the server. This creates an issue if the player has previously downloaded a map from the server and it has been updated on the workshop in meantime. They would be unable to play.
 There are 3 possible solutions to this:
 * **Discouraged!**
 ~~Version your map with each workshop update. Your map will still be downloaded very slowly and any content you pack inside .vpk will be lost, since only .bsp is downloaded.~~
-* Rely on the workshop kicker addon we include with SourceCoop. This kicks players who are missing the map, even before they begin downloading it, and shows a custom message that server operators can customize. This allows them to point to a collection they're running that the player has to manually subscribe to.
-* Do not host your map on the Workshop. This brings us to the next section.
+* Rely on the workshop kicker addon we include with SourceCoop. This detects players who are missing the map and kicks them even before they begin downloading it with a custom message that server operators can customize. This allows them to point to a collection they're running that the player has to manually subscribe to.
+* Do not host your map on the Workshop. This brings us to the next section...
 
-The main advantage of workshop hosting is download speed, saved server bandwidth, ease of use server side, and ability to pack custom content in .VPKs
+**Advantages**: download speed, saved server bandwidth, ease of use server side, and ability to pack custom content in .VPKs.
 
 ### Server hosting
-Publish your map on a website like [Gamebanana](https://gamebanana.com/mods/cats/5991). Server operators can then easily download the map, manually update it and host it on their own fast-download server. You must version your map for all updates you publish. You can't pack custom content inside .vpk, since only .bsp is downloaded to players.
+Publish your map on any website, for example [Gamebanana](https://gamebanana.com/mods/cats/5991). Server operators can then easily download the map, manually update it and host it on their own fast-download server. You must version your map for all updates you publish. You can't pack custom content inside .vpk. You must pack it inside .bsp, since only it is downloaded to players.
 
-The main advantage of this method is that players automatically download the map and don't have to subscribe to workshop items before connecting.
+**Advantages**: players automatically download the map and don't have to subscribe to workshop items before connecting.
