@@ -18,6 +18,8 @@ Direct Link:
 4. Download [SourceCoop](https://github.com/ampreeT/SourceCoop/releases/latest)
 5. Extract all downloaded archives under "Black Mesa/bms".
 
+> _Tip: to uninstall, just delete the addons folder._
+
 * #### Create an .edt file for your map.
 This will let the mod know, that it's a co-op map.
 * It's easiest to start with the provided [sample](../blob/master/data/srccoop/samples/new_multiplayer_map.edt). Save it as "Black mesa/bms/maps/**_your_map_name_**.edt".
@@ -38,7 +40,7 @@ You may also automate this:
     * With old UI: `-oldgameui -dev +maxplayers 2`
     * With new UI: `-dev +maxplayers 2`
 
-_Adding -dev to launch options prevents background maps from loading, which, in multiplayer, can lead to unforseen consequences._
+> _Adding -dev to launch options prevents background maps from loading, which, in multiplayer, can lead to unforseen consequences._
 
 # Publishing
 * #### Pack the .edt file to your .bsp file.
@@ -61,10 +63,10 @@ Remove or move the .edt file from "Black Mesa\bms\maps" and start the map normal
 ### Workshop
 The workshop support for servers in Black Mesa is limited. It is possible for the server to automatically download and update its workshop items. However, it can't force players to subscribe to them. They would, if at all, attempt to very slowly download the map directly from the server. This creates an issue if the player has previously downloaded a map from the server and it has been updated on the workshop in meantime. They would be unable to play.
 There are 3 possible solutions to this:
-* **Discouraged!**
-~~Version your map with each workshop update. Your map will still be downloaded very slowly and any content you pack inside .vpk will be lost, since only .bsp is downloaded.~~
-* Rely on the workshop kicker addon we include with SourceCoop. This detects players who are missing the map and kicks them even before they begin downloading it with a custom message that server operators can customize. This allows them to point to a collection they're running that the player has to manually subscribe to.
-* Do not host your map on the Workshop. This brings us to the next section...
+*  🛑 **Discouraged!** 
+Version your map with each workshop update. Your map will still be downloaded very slowly and any content you pack inside .vpk will be lost, since only .bsp is downloaded.
+* ✔️ Rely on the workshop kicker addon we include with SourceCoop. This detects players who are missing the map and kicks them even before they begin downloading it with a custom message that server operators can customize. This allows them to point to a collection they're running that the player has to manually subscribe to.
+* ✔️ Do not host your map on the Workshop. This brings us to the next section...
 
 **Advantages**: download speed, saved server bandwidth, ease of use server side, and ability to pack custom content in .VPKs.
 
