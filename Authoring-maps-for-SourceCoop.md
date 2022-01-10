@@ -68,7 +68,7 @@ Version your map with each workshop update. Your map will still be downloaded ve
 * ✔️ Rely on the workshop kicker addon we include with SourceCoop. This detects players who are missing the map and kicks them even before they begin downloading it with a custom message that server operators can customize. This allows them to point to a collection they're running that the player has to manually subscribe to.
 * ✔️ Do not host your map on the Workshop. This brings us to the next section...
 
-**Advantages**: download speed, saved server bandwidth, ease of use server side, and ability to pack custom content in .VPKs.
+**Advantages**: download speed, saved server bandwidth, ease of use server side, automatic updates and ability to pack custom content in .VPKs.
 
 ### Server hosting
 Publish your map on any website, for example [Gamebanana](https://gamebanana.com/mods/cats/5991). Server operators can then easily download the map, manually update it and host it on their own fast-download server. You must version your map for all updates you publish. You can't pack custom content inside .vpk. You must pack it inside .bsp, since only it is downloaded to players.
