@@ -64,7 +64,7 @@ Remove or move the .edt file from "Black Mesa\bms\maps" and start the map normal
 The workshop support for servers in Black Mesa is limited. It is possible for the server to automatically download and update its workshop items. However, it can't force players to subscribe to them. They would, if at all, attempt to very slowly download the map directly from the server. This creates an issue if the player has previously downloaded a map from the server and it has been updated on the workshop in meantime. They would be unable to play.
 There are 3 possible solutions to this:
 *  🛑 **Discouraged!** 
-Version your map with each workshop update. Your map will still be downloaded very slowly and any content you pack inside .vpk will be lost, since only .bsp is downloaded.
+Rely on the slow downloads directly from the server. You must version your map with each workshop update. Any content you pack inside .vpk will be lost, since only .bsp is downloaded to players.
 * ✔️ Rely on the workshop kicker addon we include with SourceCoop. This detects players who are missing the map and kicks them even before they begin downloading it with a custom message that server operators can customize. This allows them to point to a collection they're running that the player has to manually subscribe to.
 * ✔️ Do not host your map on the Workshop. This brings us to the next section...
 
