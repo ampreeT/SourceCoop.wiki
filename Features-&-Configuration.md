@@ -64,6 +64,9 @@ These can be modified in server.cfg as well.
 > `sourcecoop_end_wait_factor` Controls how much the number of finished players increases the changelevel timer speed. 1.0 means full, 0 means none (timer will run full length).  
 > Default: 1.0
 
+> `sourcecoop_end_wait_display_mode` Sets which method to show countdown. 0 is panel, 1 is hud text.  
+> Default: 0
+
 > `sourcecoop_homemap` The map to return to after finishing a campaign/map.  
 > Default:
 
