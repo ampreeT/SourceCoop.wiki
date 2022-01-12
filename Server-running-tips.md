@@ -1,3 +1,6 @@
+# General configuration recommendations
+- Setting convar __mp_teamplay__ to __1__ will provide lag-free noblock
+- Setting convar __sv_always_run__ to __1__ will avoid glitchy sprinting weapon animations
 # Workshop
 ...
 # Third party plugins
