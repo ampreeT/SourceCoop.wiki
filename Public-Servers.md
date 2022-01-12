@@ -4,13 +4,6 @@ Don't feel like setting up your own server? No problem. Here's a list of public 
 
 You can play on them either by using the in-game server browser or by connecting through console.
 
-### SourceRuns.org Official Black Mesa CO-OP [NA EAST]
-
-[![](https://cache.gametracker.com/server_info/165.227.114.227:27021/b_560_95_1.png)](https://www.gametracker.com/server_info/165.227.114.227:27021/)
-
-Run by [SourceRuns](https://sourceruns.org), this server is speedrun friendly with many settings enabled to allow for quick and skillful movement.  
-To play on this server, type `connect 165.227.114.227:27021` into console.
-
 ### SourceCoop Official [EU]
 
 [![](https://cache.gametracker.com/server_info/49.12.103.55:27015/b_560_95_1.png)](https://www.gametracker.com/server_info/49.12.103.55:27015/)
