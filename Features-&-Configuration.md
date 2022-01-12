@@ -126,9 +126,3 @@ Since not everyone may enjoy all the extra functionality this project provides, 
 `sourcecoop_difficulty_announce` Toggles announcing changes in difficulty.  
 `sourcecoop_difficulty_ignoredmgto` List of classnames where player->npc damage is exempt from difficulty scaling. Separated by semicolon.  
 `sourcecoop_difficulty_ignoredmgfrom` List of classnames where npc->player damage is exempt from difficulty scaling. Separated by semicolon.
-
-# Third party addons
-We recommend the following plugins to run alongside SourceCoop.
-* [Crashed Map Recovery](https://forums.alliedmods.net/showthread.php?p=889196)
-* [Connect Announce](https://forums.alliedmods.net/showthread.php?t=77306)
-* [BM Spectator list](https://forums.alliedmods.net/showthread.php?p=2727987)
