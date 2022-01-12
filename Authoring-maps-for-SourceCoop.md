@@ -40,6 +40,8 @@ You may also automate this:
     * With old UI: `-oldgameui -dev +maxplayers 2`
     * With new UI: `-dev +maxplayers 2`
 
+[[images/compilepal_game.png]]
+
 > _Adding -dev to launch options prevents background maps from loading, which, in multiplayer, can lead to unforseen consequences._
 
 # Publishing
