@@ -1,11 +1,25 @@
-# General configuration recommendations
-- Setting convar __mp_teamplay__ to __1__ will provide lag-free noblock
-- Setting convar __sv_always_run__ to __1__ will avoid glitchy sprinting weapon animations
-# Workshop
+## General configuration recommendations
+#### bms/cfg/server.cfg
+```
+mp_teamplay 1 // provides lag-free noblock
+sv_always_run 1 // avoids glitchy sprinting weapon animations
+
+sv_tags "custom, coop, sourcecoop"
+sv_cheats 0
+sv_alltalk 1
+mp_timelimit 2700 // 0 to disable
+mp_mapcycle_empty_timeout_seconds 600 // changes maps in empty server
+
+sourcecoop_homemap "bm_c0a0a"
+```
+#### bms/cfg/mapcycle.txt 
+Add bm_* maps to the mapcycle. Use bms/maplist.txt as reference.
+
+## Workshop
 Adding workshop content is relatively easy. Of course, you can't add everything. Each map has to be supported by SourceCoop or have support built-in.
 
 * [Officially supported maps](https://steamcommunity.com/sharedfiles/filedetails/?id=2375865650)
-
+* [[Additional information about workshop in Black Mesa|Authoring-maps-for-SourceCoop#workshop-vs-server-hosting-important]]
 ### Guide
 > On linux, first copy steamclient.so from steamcmd/linux32 to your server's bin folder. Backup in case.
 1. Create subscribed_file_ids.txt under \<server\>/bms.
@@ -14,9 +28,7 @@ Adding workshop content is relatively easy. Of course, you can't add everything.
 
 > For troubleshooting, Steam saves its own logs. If using [LinuxGSM](https://linuxgsm.com/servers/bmdmserver/), this would be under `/home/bmdmserver/.local/share/Steam/logs/workshop_log.txt`
 
-Additional information about workshop in Black Mesa is [[here|Authoring-maps-for-SourceCoop#workshop-vs-server-hosting-important]].
-
-# Third party plugins
+## Third party plugins
 We recommend the following plugins to run alongside SourceCoop.
 * [Crashed Map Recovery](https://forums.alliedmods.net/showthread.php?p=889196)
 * [Connect Announce](https://forums.alliedmods.net/showthread.php?t=77306)
