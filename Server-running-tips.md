@@ -14,7 +14,7 @@ Adding workshop content is relatively easy. Of course, you can't add everything.
 
 > For troubleshooting, Steam saves its own logs. If using [LinuxGSM](https://linuxgsm.com/servers/bmdmserver/), this would be under `/home/bmdmserver/.local/share/Steam/logs/workshop_log.txt`
 
-Additional information about workshop in Black Mesa is [here](../Authoring-maps-for-SourceCoop#workshop-vs-server-hosting-important).
+Additional information about workshop in Black Mesa is [here](/Authoring-maps-for-SourceCoop#workshop-vs-server-hosting-important).
 # Third party plugins
 We recommend the following plugins to run alongside SourceCoop.
 * [Crashed Map Recovery](https://forums.alliedmods.net/showthread.php?p=889196)
