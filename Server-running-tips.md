@@ -32,4 +32,7 @@ Adding workshop content is relatively easy. Of course, you can't add everything.
 We recommend the following plugins to run alongside SourceCoop.
 * [Crashed Map Recovery](https://forums.alliedmods.net/showthread.php?p=889196)
 * [Connect Announce](https://forums.alliedmods.net/showthread.php?t=77306)
-* [BM Spectator list](https://forums.alliedmods.net/showthread.php?p=2727987)
+* [[BM] Spectator list](https://forums.alliedmods.net/showthread.php?p=2727987)
+* [[BMS] fix mp_timelimit](https://forums.alliedmods.net/showthread.php?t=305226)
+* [ModelChooser](https://github.com/Alienmario/ModelChooser)
+* [Player-Teleport (sm_goto, sm_bring)](https://forums.alliedmods.net/showthread.php?p=1042766)
