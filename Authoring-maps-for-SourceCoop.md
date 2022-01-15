@@ -27,6 +27,9 @@ This will let the mod know, that it's a co-op map.
 * You can keep adding to it during the development of your map, or leave it as is.
 
 # Developing
+#### Compile Pal
+In this guide, we show examples using [Compile Pal](https://github.com/ruarai/CompilePal). It's an indispensable tool with modern user interface that can compile your maps, pack in custom content and much much more.
+
 #### Launching the map
 SourceCoop requires running in multiplayer mode. To do this, open the console and execute following:
 * `disconnect` - will stop any background maps so we're allowed to change maxplayers
@@ -40,13 +43,17 @@ You may also automate this:
     * With old UI: `-oldgameui -dev +maxplayers 2`
     * With new UI: `-dev +maxplayers 2`
 
-[[images/compilepal_game.png]]
-
 > _Adding -dev to launch options prevents background maps from loading, which, in multiplayer, can lead to unforseen consequences._
+
+> _While we haven't seen any issues, and many people have used this method before, technically SM/MM do add custom DLLs to your game. By launching with -insecure, you can be sure you won't ever get a VAC Ban if Valve changes their mind. This will prevent you from playing on secured servers though._
+
+[[images/compilepal_game.png]]
+> _Compile Pal has a useful parameter called Hijack, which automatically restarts the map in game after it's done compiling.
+As you can see, many parameters are already predefined, so we add the remaining 2 manually._
 
 # Publishing
 #### Pack the .edt file to your .bsp file.
-Once you are ready to publish the map, pack the .edt file in. We recommend [Compile Pal](https://github.com/ruarai/CompilePal), it's an amazing tool that can compile your map as a bonus, and much more.
+Once you are ready to publish the map, pack the .edt file in.
 
 Below is a guide for packing an .edt file to a .bsp file using Compile Pal:
 1. Select a config on the left side that you want to use.
