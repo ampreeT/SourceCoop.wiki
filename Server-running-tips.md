@@ -1,14 +1,15 @@
 ## General configuration recommendations
 #### bms/cfg/server.cfg
 ```
-mp_teamplay 1 // provides lag-free noblock
+mp_teamplay 1 // provides lag-free noblock (srccoop handles team switching)
 sv_always_run 1 // avoids glitchy sprinting weapon animations
+mp_timelimit 0 // disables map timelimit
+mp_mapcycle_empty_timeout_seconds 600 // changes maps in empty server
 
+rcon_password "" // disable rcon
 sv_tags "custom, coop, sourcecoop"
 sv_cheats 0
 sv_alltalk 1
-mp_timelimit 2700 // 0 to disable
-mp_mapcycle_empty_timeout_seconds 600 // changes maps in empty server
 
 sourcecoop_homemap "bm_c0a0a"
 ```
