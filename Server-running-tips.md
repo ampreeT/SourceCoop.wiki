@@ -4,17 +4,18 @@
 mp_teamplay 1 // provides lag-free noblock (srccoop handles team switching)
 sv_always_run 1 // avoids glitchy sprinting weapon animations
 mp_timelimit 0 // disables map timelimit
-mp_mapcycle_empty_timeout_seconds 600 // changes maps in empty server
+mp_mapcycle_empty_timeout_seconds 3600 // changes maps in empty server
+sourcecoop_homemap "bm_c0a0a" // loop back to the first map after finishing a campaign, don't set if you want to use nextmap instead.
 
 rcon_password "" // disable rcon
 sv_tags "custom, coop, sourcecoop"
 sv_cheats 0
 sv_alltalk 1
 
-sourcecoop_homemap "bm_c0a0a"
 ```
 #### bms/cfg/mapcycle.txt 
-Add bm_* maps to the mapcycle. Use bms/maplist.txt as reference.
+Add first map of each campaign to the mapcycle.  
+E.g. for the official campaign: `bm_c0a0a`
 
 ## Workshop
 Adding workshop content is relatively easy. Of course, you can't add everything. Each map has to be supported by SourceCoop or have support built-in.
