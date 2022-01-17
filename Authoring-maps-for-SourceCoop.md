@@ -34,6 +34,7 @@ In this guide, we show examples using [Compile Pal](https://github.com/ruarai/Co
 SourceCoop requires running in multiplayer mode. To do this, open the console and execute following:
 * `disconnect` - will stop any background maps so we're allowed to change maxplayers
 * `maxplayers 2` - tells the game to start maps in multiplayer mode
+* `sv_lan 1` - tells the game to start maps in LAN only, VAC-less mode
 * `map <your_map_name>` - starts the map
 
 If your map has started and you see SourceCoop messages in chat or console, everything is fine. Otherwise, you might have done something incorrectly.
@@ -41,8 +42,8 @@ If your map has started and you see SourceCoop messages in chat or console, ever
 You may also automate this:
 
 + In launch options / Hammer / CompilePal configs:
-    * With old UI: `-oldgameui -dev +maxplayers 2`
-    * With new UI: `-dev +maxplayers 2`
+    * With old UI: `-oldgameui -dev +maxplayers 2 +sv_lan 1`
+    * With new UI: `-dev +maxplayers 2 +sv_lan 1`
 
 > While we haven't had any issues, and many people have used this method before, technically Sourcemod/Metamod do add custom DLLs to your game. By launching with `-insecure`, you can be sure you won't ever get a VAC Ban if Valve changes their mind. This will prevent you from playing on secured servers though. In any case, you can always stop the mod from loading by renaming the addons folder.
 
