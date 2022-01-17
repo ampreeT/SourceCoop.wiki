@@ -39,17 +39,21 @@ SourceCoop requires running in multiplayer mode. To do this, open the console an
 If your map has started and you see SourceCoop messages in chat or console, everything is fine. Otherwise, you might have done something incorrectly.
 
 You may also automate this:
+
 + In launch options / Hammer / CompilePal configs:
-    * With old UI: `-oldgameui -dev +maxplayers 2`
-    * With new UI: `-dev +maxplayers 2`
+    * With old UI: `-oldgameui -dev -insecure +maxplayers 2`
+    * With new UI: `-dev -insecure +maxplayers 2`
 
-> _Adding -dev to launch options prevents background maps from loading, which, in multiplayer, can lead to unforseen consequences._
+**Tip: If you're only going to launch SourceCoop maps from Hammer or Compile Pal, only add the parameters there! Then in launch options add `-NoLoadPluginsForClient`. This is the safest option, as it doesn't alter your game, when you launch it from Steam.**
 
-> _While we haven't seen any issues, and many people have used this method before, technically SM/MM do add custom DLLs to your game. By launching with -insecure, you can be sure you won't ever get a VAC Ban if Valve changes their mind. This will prevent you from playing on secured servers though._
+> While we haven't had any issues, and many people have used this method before, technically SM/MM do add custom DLLs to your game. By launching with `-insecure`, you can be sure you won't ever get a VAC Ban if Valve changes their mind. This will prevent you from playing on secured servers though. This is not needed if using `-NoLoadPluginsForClient`!
+
+> Adding `-dev` to launch options prevents background maps from loading, which, in multiplayer, can lead to unforseen consequences.
+
+> Compile Pal has a useful parameter called Hijack, which automatically restarts the map in game after it's done compiling.
+As you can see, many parameters are already predefined, so we add the remaining 2 manually.
 
 [[images/compilepal_game.png]]
-> _Compile Pal has a useful parameter called Hijack, which automatically restarts the map in game after it's done compiling.
-As you can see, many parameters are already predefined, so we add the remaining 2 manually._
 
 # Publishing
 #### Pack the .edt file to your .bsp file.
