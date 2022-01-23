@@ -40,7 +40,7 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 {
 	"param1" "value"
 	"param2" "another value"
-	...
+	// ..etc.. (this is a comment)
 	
 	"features"
 	{}
@@ -59,18 +59,27 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 * #base optionally specifies the parent config to inherit values from. The path is relative to the current file. Think of it as copying elements from the parent to this file, with this file taking precedence if property names clash. Multiple levels of nesting are allowed.
 * config is the root element and is required. It can contain properties and other sub-elements.
 * elements inside config are optional
-## Config properties
-* campaign
-* chapter
-* nextmap
-* intro_type
-* voting_skip_to
-* voting_skip_autostart
-* allow_server_download
+## Regex
+..
 
-## Features
-## Defines
-## Console
-## Equipment
-## Entity
-## Checkpoint
+## Conditions
+..
+
+## Config
+
+| Property | Plugin | Type | Description | Repeatable | Regex |
+|----------|--------|------|-------------|:----------:|:-----:|
+| campaign | voting | str | The campaing, used as first category for map voting. |
+| chapter | voting | str | The chapter, used as second category for map voting.|
+| nextmap | core | str | Tells the mod which trigger_changelevel entities are allowed by comparing their map name with this value. Depending on the transitions in the map, can be specified to prevent players from backtracking. | ✔️ | ✔️
+| intro_type | core | str |  Used together with delayed entity outputs. `"freeze"` freezes players in place until everyone connects or the startup timer runs out, `"none"` - players walk around freely and `"fade"` - same as freeze but fades from black.
+| voting_skip_to | voting | str | If this is an intro map, set the map a successful skip vote will change to. |
+| voting_skip_autostart | voting | bool | If this is an intro map, whether to start a skip vote automatically. |
+| allow_server_download | workshop manager | bool | `1` to use direct server download for workshop maps. Not recommended - see "Authoring maps for SourceCoop". |
+
+## Config➡️Features
+## Config➡️Defines
+## Config➡️Console
+## Config➡️Equipment
+## Config➡️Entity
+## Config➡️Checkpoint
