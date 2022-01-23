@@ -66,6 +66,7 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 * intro_type
 * voting_skip_to
 * voting_skip_autostart
+* allow_server_download
 
 ## Features
 ## Defines
