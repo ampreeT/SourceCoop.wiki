@@ -34,8 +34,6 @@ These features can additionally be toggled with a command. The syntax is `source
 
 > `NO_TELEFRAGGING` Prevents teleporting props and players from slaying other players.  
 
-> `NO_FRIENDLYFIRE` Prevents player-player friendly fire.  
-
 > `NOBLOCK` Prevents player-player collisions. (Needs mp_teamplay 1 for smoothness)  
 
 > `SHOW_WELCOME_MESSAGE` Shows players a greeting message with basic plugin info.  
