@@ -144,7 +144,7 @@ The #else block is optional.
 | prevmap | Tests for the name of previous map |
 | os | Tests the server operating system - `linux` or `windows`
 
-To negate the condition, add `!` before its name.
+To negate the condition, add `!` in front of it.
 
 When a condition is not found, the "define" list is searched. If the condition is not even found in defines, the result will be false.
 
@@ -161,8 +161,67 @@ When a condition is not found, the "define" list is searched. If the condition i
 | allow_server_download | workshop manager | bool | `1` to use direct server download for workshop maps. Not recommended - see "Authoring maps for SourceCoop". |
 
 ## Config➡️Features
+
+Sets up enabled plugin [[features|Features-%26-Configuration]] for the map. Usually defaulted in base configs.
+
+**Example - disable first person death camera:**
+```
+"features"
+{
+	"FIRSTPERSON_DEATHCAM" "0"
+}
+```
+
 ## Config➡️Define
+
+Sets up defines. Usually setup in base configs and overridden in map config to simplify the configuration between the two.
+For example, the base config can do a specific action, only if the define is set to 1. The map config can override the define to 0 to prevent the action.
+
+**Example - base/pizza_base.edt:**
+```
+"define"
+{
+	"all_is_pizza" "1"
+}
+"entity_base_pizza"
+{
+	#if
+	{
+		"all_is_pizza" "1"
+	}
+	#then
+	{
+		"modify"
+		{
+			"model" "/.*/"
+			"set"
+			{
+				"model" "models/props_junk/interdimensional_pizza.mdl"
+			}
+		}
+	}
+}
+```
+
+**melon_map.edt:**
+```
+"define"
+{
+	"all_is_pizza" "0"
+}
+```
+
 ## Config➡️Console
+Lets you setup console variables (convars) for the map. They are loaded before any server configs and will be reverted to their default value after the map ends.
+
+**Example - enable item spawn effects:**
+```
+"console"
+{
+	"sv_mp_spawneffect_item" "1"
+}
+```
+
 ## Config➡️Equipment
 ## Config➡️Entity
 ## Config➡️Checkpoint
