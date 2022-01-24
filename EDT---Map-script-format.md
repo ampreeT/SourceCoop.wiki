@@ -178,7 +178,7 @@ Sets up enabled plugin [features](Features-&-Configuration) for the map. Usually
 
 ### Config➡️Define
 
-Sets up defines. Usually setup in base configs and overridden in map config to simplify the configuration between the two.
+Sets up defines, which consist of a name and value (like convars). Usually setup in base configs and overridden in map config to simplify the configuration between the two.
 For example, the base config can do a specific action, only if the define is set to 1. The map config can override the define to 0 to prevent the action.
 
 **Example - base/pizza_base.edt:**
@@ -216,7 +216,7 @@ For example, the base config can do a specific action, only if the define is set
 ```
 
 ### Config➡️Console
-Lets you setup console variables (convars) for the map. They are loaded before any server configs and will be reverted to their default value after the map ends.
+Lets you setup server console variables (convars) for the map. They are loaded before any server configs and will be reverted to their default value after the map ends.
 
 **Example - enable item spawn effects:**
 ```
@@ -227,5 +227,30 @@ Lets you setup console variables (convars) for the map. They are loaded before a
 ```
 
 ### Config➡️Equipment
+Sets up the state and items players spawn with.
+
+**Example - Spawn with crowbar, mp5, 70 hp and 15 suit:**
+```
+"equipment"
+{
+	"item" "item_weapon_crowbar"
+	"item" "item_weapon_mp5"
+	"item" "item_suit"
+	"health" "70"
+	"armor" "15"
+}
+```
+
+**Example - Import equipment from the map:**
+```
+"equipment"
+{
+	"lookup"
+	{
+		"targetname" "items_at_start"
+	}
+}
+```
+
 ### Config➡️Entity
 ### Config➡️Checkpoint
