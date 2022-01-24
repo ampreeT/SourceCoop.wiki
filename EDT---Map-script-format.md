@@ -248,6 +248,7 @@ Sets up the state and items players spawn with.
 
 ### Config➡️Entity
 
+..TODO..
 
 ### Config➡️Checkpoint
 
