@@ -124,3 +124,7 @@ Since not everyone may enjoy all the extra functionality this project provides, 
 `sourcecoop_difficulty_announce` Toggles announcing changes in difficulty.  
 `sourcecoop_difficulty_ignoredmgto` List of classnames where player->npc damage is exempt from difficulty scaling. Separated by semicolon.  
 `sourcecoop_difficulty_ignoredmgfrom` List of classnames where npc->player damage is exempt from difficulty scaling. Separated by semicolon.
+
+* Workshop manager
+> Kicks players who are missing workshop maps with a custom message. Overrides net_maxfilesize.  
+`sourcecoop_workshop_message` The message to display to players missing workshop maps. Supported placeholders: {BSPNAME}
