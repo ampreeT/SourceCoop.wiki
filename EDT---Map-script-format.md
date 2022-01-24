@@ -293,3 +293,6 @@ Sets up the state and items players spawn with.
 	}
 }
 ```
+> Checkpoints without a way to activate are assumed to be initial spawn points and will activate on start.
+
+> Checkpoint names can be anything descriptive, they are unused at the moment.
