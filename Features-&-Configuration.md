@@ -126,5 +126,5 @@ Since not everyone may enjoy all the extra functionality this project provides, 
 `sourcecoop_difficulty_ignoredmgfrom` List of classnames where npc->player damage is exempt from difficulty scaling. Separated by semicolon.
 
 * Workshop manager
-> Kicks players who are missing workshop maps with a custom message. Overrides net_maxfilesize.  
+> Kicks players who are missing workshop maps with a custom message. Can be disabled per map in edt. Overrides net_maxfilesize.  
 `sourcecoop_workshop_message` The message to display to players missing workshop maps. Supported placeholders: {BSPNAME}
