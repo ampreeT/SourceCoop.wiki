@@ -15,17 +15,11 @@ It uses Valve's keyvalues syntax which can inherit properties from parent config
 
 ### Adding coop support
 To enable coop mode on desired map, an edt file for it needs to be created first.
-EDT files are searched at specific locations in this order:
+EDTs are searched at locations in this order:
 1. sourcemod/data/srccoop/mapname.edt
 2. maps/mapname.edt (This location can also be loaded from inside the bsp, therefore enabling embedded configs)
 
 > If you're adding a new edt, it's recommended to start with the included samples.
-
-### Tips
-- Match entities by targetname and/or classname, use hammerid as last resort (although it is in many cases unavoidable)
-- Put spawn points on the floor. Most point entities in hammer won't show correct origin, this can be circumvented by placing a info_target. To get your position in-game, use cl_showpos 1.
-- Use correct base for new configs and put repetitive functionality in a upper base config
-- Use "flags" block for modifying spawnflags when you only want to toggle some flags
 
 ### Dumping map entities
 The entity list for current map can be dumped to a file with `sc_dump`.
@@ -154,15 +148,15 @@ When a condition is not found, the "define" list is searched. If the condition i
 ## Sections
 ### Config
 
-| Property | Plugin | Type | Description | Repeatable | Regex |
-|----------|--------|------|-------------|:----------:|:-----:|
-| campaign | voting | str | The campaing, used as first category for map voting. |
-| chapter | voting | str | The chapter, used as second category for map voting.|
-| nextmap | core | str | Tells the mod which trigger_changelevel entities are allowed by comparing their map name with this value. Depending on the transitions in the map, can be specified to prevent players from backtracking. | ✔️ | ✔️
-| intro_type | core | str |  Used together with delayed entity outputs. `"freeze"` freezes players in place until everyone connects or the startup timer runs out, `"none"` - players walk around freely and `"fade"` - same as freeze but fades from black.
-| voting_skip_to | voting | str | If this is an intro map, set the map a successful skip vote will change to. |
-| voting_skip_autostart | voting | bool | If this is an intro map, whether to start a skip vote automatically. |
-| allow_server_download | workshop manager | bool | `1` to use direct server download for workshop maps. Not recommended - see "Authoring maps for SourceCoop". |
+| Property | Plugin | Type | Description | Repeatable | Regex | Default |
+|----------|--------|------|-------------|:----------:|:-----:|---------|
+| campaign | voting | string | The campaing, used as first category for map voting. |
+| chapter | voting | string | The chapter, used as second category for map voting.|
+| nextmap | core | string | Tells the mod which trigger_changelevel entities are allowed by comparing their map name with this value. Depending on the transitions in the map, can be specified to prevent players from backtracking. | ✔️ | ✔️
+| intro_type | core | string |  Used together with delayed entity outputs. `"freeze"` freezes players in place until everyone connects or the startup timer runs out, `"none"` - players walk around freely and `"fade"` - same as freeze but fades from black. ||| none |
+| voting_skip_to | voting | string | If this is an intro map, set the map a successful skip vote will change to. |
+| voting_skip_autostart | voting | bool | If this is an intro map, whether to start a skip vote automatically. ||| 0 |
+| allow_server_download | workshop manager | bool | `1` to use direct server download for workshop maps. Not recommended - see "Authoring maps for SourceCoop". ||| 0 |
 
 ### Config➡️Features
 
@@ -253,4 +247,48 @@ Sets up the state and items players spawn with.
 ```
 
 ### Config➡️Entity
+
+
 ### Config➡️Checkpoint
+
+| Property | Plugin | Type | Description | Repeatable | Regex | Default |
+|----------|--------|------|-------------|:----------:|:-----:|---------|
+| use_map_spawnpoint | core | bool | Add spawn point from map as the first checkpoint (currently just info_player_start). | | | 0 |
+| use_map_autosave | core | bool | Add autosave from map as checkpoints (currently just trigger_autosave). | | | 0 |
+| strict_order | core | bool | Whether checkpoints must activate in the same order as defined. Not applicable if using use_map_autosave. | | | 1 |
+
+#### Config➡️Checkpoint➡️*Checkpoint name*
+
+| Property | Plugin | Type | Description | Repeatable | Regex | Default |
+|----------|--------|------|-------------|:----------:|:-----:|---------|
+| origin | core | vector | Destination location | | | 0 0 0 |
+| angles | core | vector | Destination orientation | | | 0 0 0 |
+| triggerid | core | string | Entity which activates this checkpoint with an output. Accepts targetname or hammerid. | | | |
+| output | core | string | Output from the trigger entity which activates this checkpoint. | | | |
+| delay | core | float | Delays the checkpoint activation, in seconds. | | | 0 |
+| followid | core | string | Set to move the checkpoint with an entity. If set, origin and angles become relative to the entity. Accepts targetname or hammerid. | | | |
+| touchid  | core | string | Entity which activates this checkpoint when touched by a player. Accepts targetname or hammerid. | | | |
+| portal | core | vector | Location of the portal teleporter to spawn when this checkpoint becomes active. | | | |
+| bringall | core | bool | Teleport all players here upon activation. | | | 0 |
+| bringall_radius | core | float | Maximum range from the destination a player is allowed to be in order to not be teleported by bringall. | | | 0 |
+
+**Example:**
+```
+"checkpoint"
+{
+	"use_map_autosave" "1"
+	
+	"spawn"
+	{
+		"origin"	"-13200 -2544 9878"
+		"angles"	"0 0 0"
+	}
+	"doubledoor"
+	{
+		"origin"	"-10747 -1900 9573"
+		"angles"	"0 30 0"
+		"triggerid"	"bd_door"
+		"output"	"OnOpen"
+	}
+}
+```
