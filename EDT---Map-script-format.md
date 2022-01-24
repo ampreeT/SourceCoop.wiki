@@ -32,7 +32,7 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 
 # Full documentation
 
-## General
+## General information
 ### Structure
 
 ```
@@ -73,7 +73,7 @@ This is supported in most properties that match some value.
 | "/^snds_conveyors/" | Matches all values starting with "snds_conveyors" |
 | "/.*/" | Matches all possible values |
 
-Go to [regex101.com](https://regex101.com/) to test and build regexes.
+Go to [regex101.com](https://regex101.com/) to test and build your regexes.
 
 ### Conditions
 Conditions allow to selectively parse sub-elements by testing the given condition against known states.
@@ -139,6 +139,7 @@ The #else block is optional.
 	}
 }
 ```
+
 **Conditions:**
 | Condition | Description |
 |-----------|-------------|
@@ -165,7 +166,7 @@ When a condition is not found, the "define" list is searched. If the condition i
 
 ### Config➡️Features
 
-Sets up enabled plugin [features](../Features-&-Configuration) for the map. Usually defaulted in base configs.
+Sets up enabled plugin [features](Features-&-Configuration) for the map. Usually defaulted in base configs.
 
 **Example - disable first person death camera:**
 ```
