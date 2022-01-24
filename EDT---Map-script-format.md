@@ -32,7 +32,8 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 
 # Full documentation
 
-## Structure
+## General
+### Structure
 
 ```
 #base "..."
@@ -60,7 +61,8 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 * #base optionally specifies the parent config to inherit values from. The path is relative to the current file. Think of it as copying elements from the parent to this file, with this file taking precedence if property names clash. Multiple levels of nesting are allowed.
 * config is the root element and is required. It can contain properties and other sub-elements.
 * elements inside config are optional
-## Regex
+
+### Regex
 By putting a value between forward slashes, you can create a regex match. This uses sourcemod's internal regex extension, that is PCRE.
 This is supported in most properties that match some value.
 
@@ -73,7 +75,7 @@ This is supported in most properties that match some value.
 
 Go to [regex101.com](https://regex101.com/) to test and build regexes.
 
-## Conditions
+### Conditions
 Conditions allow to selectively parse sub-elements by testing the given condition against known states.
 The #else block is optional.
 
@@ -148,7 +150,8 @@ To negate the condition, add `!` in front of it.
 
 When a condition is not found, the "define" list is searched. If the condition is not even found in defines, the result will be false.
 
-## Config
+## Sections
+### Config
 
 | Property | Plugin | Type | Description | Repeatable | Regex |
 |----------|--------|------|-------------|:----------:|:-----:|
@@ -160,9 +163,9 @@ When a condition is not found, the "define" list is searched. If the condition i
 | voting_skip_autostart | voting | bool | If this is an intro map, whether to start a skip vote automatically. |
 | allow_server_download | workshop manager | bool | `1` to use direct server download for workshop maps. Not recommended - see "Authoring maps for SourceCoop". |
 
-## Config➡️Features
+### Config➡️Features
 
-Sets up enabled plugin [[features|Features-%26-Configuration]] for the map. Usually defaulted in base configs.
+Sets up enabled plugin [features](../Features-&-Configuration) for the map. Usually defaulted in base configs.
 
 **Example - disable first person death camera:**
 ```
@@ -172,7 +175,7 @@ Sets up enabled plugin [[features|Features-%26-Configuration]] for the map. Usua
 }
 ```
 
-## Config➡️Define
+### Config➡️Define
 
 Sets up defines. Usually setup in base configs and overridden in map config to simplify the configuration between the two.
 For example, the base config can do a specific action, only if the define is set to 1. The map config can override the define to 0 to prevent the action.
@@ -211,7 +214,7 @@ For example, the base config can do a specific action, only if the define is set
 }
 ```
 
-## Config➡️Console
+### Config➡️Console
 Lets you setup console variables (convars) for the map. They are loaded before any server configs and will be reverted to their default value after the map ends.
 
 **Example - enable item spawn effects:**
@@ -222,6 +225,6 @@ Lets you setup console variables (convars) for the map. They are loaded before a
 }
 ```
 
-## Config➡️Equipment
-## Config➡️Entity
-## Config➡️Checkpoint
+### Config➡️Equipment
+### Config➡️Entity
+### Config➡️Checkpoint
