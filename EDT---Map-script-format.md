@@ -33,6 +33,7 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 # Full documentation
 
 ## Structure
+
 ```
 #base "..."
 
@@ -60,10 +61,92 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 * config is the root element and is required. It can contain properties and other sub-elements.
 * elements inside config are optional
 ## Regex
-..
+By putting a value between forward slashes, you can create a regex match. This uses sourcemod's internal regex extension, that is PCRE.
+This is supported in most properties that match some value.
+
+**Examples:**
+| Regex | Description |
+|-------|-------------|
+| "/^(suit\|weapons\|ammo)$/" | Matches the values "suit", "weapon" or "ammo" |
+| "/^snds_conveyors/" | Matches all values starting with "snds_conveyors" |
+| "/.*/" | Matches all possible values |
+
+Go to [regex101.com](https://regex101.com/) to test and build regexes.
 
 ## Conditions
-..
+Conditions allow to selectively parse sub-elements by testing the given condition against known states.
+The #else block is optional.
+
+**Basic - all conditions must be true:**
+```
+#if
+{
+	"condition1" "expected value"
+	"condition2" "expected value"
+	...
+	
+	#then
+	{
+		...
+	}
+	#else
+	{
+		...
+	}
+}
+```
+**At least 1 condition must be true:**
+```
+#if
+{
+	#any
+	{
+		"condition1" "expected value"
+		"condition2" "expected value"
+	}
+	#then
+	{
+		...
+	}
+	#else
+	{
+		...
+	}
+}
+```
+**Mixing and nesting is possible - either condition 1 or both 2 and 3 must be true:**
+```
+#if
+{
+	#any
+	{
+		"condition1" "value"
+		#all
+		{
+			"condition2" "value"
+			"condition3" "value"
+		}
+	}
+	#then
+	{
+		...
+	}
+	#else
+	{
+		...
+	}
+}
+```
+**Conditions:**
+| Condition | Description |
+|-----------|-------------|
+| globalstate | Tests whether the given engine global state is currently active |
+| prevmap | Tests for the name of previous map |
+| os | Tests the server operating system - `linux` or `windows`
+
+To negate the condition, add `!` before its name.
+
+When a condition is not found, the "define" list is searched. If the condition is not even found in defines, the result will be false.
 
 ## Config
 
@@ -78,7 +161,7 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 | allow_server_download | workshop manager | bool | `1` to use direct server download for workshop maps. Not recommended - see "Authoring maps for SourceCoop". |
 
 ## Config➡️Features
-## Config➡️Defines
+## Config➡️Define
 ## Config➡️Console
 ## Config➡️Equipment
 ## Config➡️Entity
