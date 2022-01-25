@@ -316,14 +316,16 @@ Removes properties from the entity. Only the key is matched, the value can be le
 }
 ```
 
-#### Config➡️Entity➡️Modify/Add
+#### Config➡️Entity➡️*
+`* = Modify or Add`
+
 When modifying or adding an entity, there are additional helpers, used as subsections, which make precise editing easier.
 
-##### Config➡️Entity➡️Modify/Add➡️Functions
+##### Config➡️Entity➡️*➡️Functions
 
-##### Config➡️Entity➡️Modify/Add➡️Outputs
+##### Config➡️Entity➡️*➡️Outputs
 
-##### Config➡️Entity➡️Modify/Add➡️Flags
+##### Config➡️Entity➡️*➡️Flags
 
 ### Config➡️Checkpoint
 
