@@ -19,7 +19,7 @@ EDTs are searched at locations in this order:
 1. sourcemod/data/srccoop/mapname.edt
 2. maps/mapname.edt (This location can also be loaded from inside the bsp, therefore enabling embedded configs)
 
-> If you're adding a new edt, it's recommended to start with the included samples.
+> If you're adding a new edt, it's recommended to start with the included [samples](../blob/master/data/srccoop/samples/).
 
 ### Dumping map entities
 The entity list for current map can be dumped to a file with `sc_dump`.
@@ -55,10 +55,11 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 * #base optionally specifies the parent config to inherit values from. The path is relative to the current file. Think of it as copying elements from the parent to this file, with this file taking precedence if property names clash. Multiple levels of nesting are allowed.
 * config is the root element and is required. It can contain properties and other sub-elements.
 * elements inside config are optional
+* base configs may use entity_base_* instead of entity in order to not collide with other edt's entity modifications when merging the files.
 
 ### Regex
 By putting a value between forward slashes, you can create a regex match. This uses sourcemod's internal regex extension, that is PCRE.
-This is supported in most properties that match some value.
+Regex is supported in most properties that match some value.
 
 **Examples:**
 | Regex | Description |
@@ -77,8 +78,8 @@ The #else block is optional.
 ```
 #if
 {
-	"condition1" "expected value"
-	"condition2" "expected value"
+	"condition1" "tested value"
+	"condition2" "tested value"
 	...
 	
 	#then
@@ -97,8 +98,8 @@ The #else block is optional.
 {
 	#any
 	{
-		"condition1" "expected value"
-		"condition2" "expected value"
+		"condition1" "value"
+		"condition2" "value"
 	}
 	#then
 	{
@@ -246,9 +247,83 @@ Sets up the state and items players spawn with.
 }
 ```
 
-### Config➡️Entity
+> Note: Spawning with default MP equipment is controlled by enabled features.
 
-..TODO..
+### Config➡️Entity
+This section allows modifying map's entities before the level starts.
+
+> Small number of entities are precompiled into the map and cannot be modified - for example static lights and props.
+
+> Brush entities have a "model" property which starts with * followed by number. The matching geometric model representation is saved separately in a different "lump" of the map and cannot be altered. SourceCoop can however create basic "box" brushes that can be used for invisible entities like triggers.
+
+#### Config➡️Entity➡️Add
+Alt: `create`
+
+Adds an entity.
+
+**Example - add an ambient_generic:**
+```
+"add"
+{
+	"classname" "ambient_generic"
+	"targetname" "gman_offer_fix"
+	"spawnflags" "49"
+	"message" "endgame.gman.wiselydone01"
+}
+```
+
+#### Config➡️Entity➡️Remove
+Alt: `delete`
+
+Deletes entities with matching properties. Additional properties narrow down the filter. Supports regex in key and value.
+
+**Example - delete entity with name trigger_slamdoor:**
+```
+"delete"
+{
+	"targetname" "trigger_slamdoor"
+}
+```
+
+#### Config➡️Entity➡️Modify
+Alt: `edit`
+
+Modifies entities with matching properties. Additional properties narrow down the filter. Supports regex in key and value.
+
+##### Config➡️Entity➡️Modify➡️add
+Alt: `create`, `replace`, `set`
+
+Adds properties to the entity. Replaces existing.
+
+##### Config➡️Entity➡️Modify➡️remove
+Alt: `delete`
+
+Removes properties from the entity. Only the key is matched, the value can be left empty.
+
+**Example - make a changelevel entity stay enabled:**
+```
+"modify"
+{
+	"targetname" "c1a4a_c1a4b_transition"
+	"add"
+	{
+		"StartDisabled" "0"
+	}
+	"remove"
+	{
+		"targetname" ""
+	}
+}
+```
+
+#### Config➡️Entity➡️Modify/Add
+When modifying or adding an entity, there are additional helpers, used as subsections, which make precise editing easier.
+
+##### Config➡️Entity➡️Modify/Add➡️Functions
+
+##### Config➡️Entity➡️Modify/Add➡️Outputs
+
+##### Config➡️Entity➡️Modify/Add➡️Flags
 
 ### Config➡️Checkpoint
 
