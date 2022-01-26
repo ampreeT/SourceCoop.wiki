@@ -330,6 +330,7 @@ Removes properties from the entity. Only the key is matched, the value can be le
 When modifying or adding an entity, there are additional helpers, used as subsections, which allow for advanced editing.
 
 #### Config➡️Entity➡️M/A➡️Functions
+Special functions provided by the plugin.
 
 ##### delay_output
 Delays the named output until after the initial readyup timer completes.
