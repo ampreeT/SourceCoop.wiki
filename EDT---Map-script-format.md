@@ -259,7 +259,7 @@ This section allows modifying map's entities before the level starts. Modificati
 ***
 
 #### Config➡️Entity➡️Add
-Alt: `create`
+alt: `create`
 
 Adds an entity.
 
@@ -277,7 +277,7 @@ Adds an entity.
 ***
 
 #### Config➡️Entity➡️Remove
-Alt: `delete`
+alt: `delete`
 
 Deletes entities with matching properties. Additional properties narrow down the filter. Supports regex in key and value.
 
@@ -292,17 +292,17 @@ Deletes entities with matching properties. Additional properties narrow down the
 ***
 
 #### Config➡️Entity➡️Modify
-Alt: `edit`
+alt: `edit`
 
 Modifies entities with matching properties. Additional properties narrow down the filter. Supports regex in key and value.
 
-##### Config➡️Entity➡️Modify➡️Add
-Alt: `create`, `replace`, `set`
+##### Add
+alt: `create`, `replace`, `set`
 
 Adds properties to the entity. Replaces existing.
 
-##### Config➡️Entity➡️Modify➡️Remove
-Alt: `delete`
+##### Remove
+alt: `delete`
 
 Removes properties from the entity. Only the key is matched, the value can be left empty.
 
@@ -327,7 +327,7 @@ Removes properties from the entity. Only the key is matched, the value can be le
 #### Config➡️Entity➡️M/A
 `M/A = Modify or Add`
 
-When modifying or adding an entity, there are additional helpers, used as subsections, which simplify advanced editing.
+When modifying or adding an entity, there are additional helpers, used as subsections, which allow for advanced editing.
 
 #### Config➡️Entity➡️M/A➡️Functions
 
