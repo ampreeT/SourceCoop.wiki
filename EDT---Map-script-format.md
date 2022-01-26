@@ -1,5 +1,5 @@
 ## EDT format
-Our edt file format takes some inspiration from Synergy, however, has been built from the ground up specifically for the needs of this project.
+Our edt file format takes some inspiration from Synergy and Stripper:Source, however, has been built from the ground up specifically for the needs of this project.
 It allows to configure a map with co-op related settings as well as do some significant modifications to it.
 It uses Valve's keyvalues syntax which can inherit properties from parent configs.
 
@@ -250,11 +250,13 @@ Sets up the state and items players spawn with.
 > Note: Spawning with default MP equipment is controlled by enabled features.
 
 ### Config➡️Entity
-This section allows modifying map's entities before the level starts.
+This section allows modifying map's entities before the level starts. Modifications are processed sequentially, so for example if you add a prop entity, then remove all props, your prop will be removed too.
 
-> Small number of entities are precompiled into the map and cannot be modified - for example static lights and props.
+> Small number of entities are precompiled into the map and cannot be modified - for example static lights and static props.
 
-> Brush entities have a "model" property which starts with * followed by number. The matching geometric model representation is saved separately in a different "lump" of the map and cannot be altered. SourceCoop can however create basic "box" brushes that can be used for invisible entities like triggers.
+> Brush entities have a "model" property which starts with * followed by number. The matching geometric model representation is saved separately in a different "lump" of the map and cannot be altered. SourceCoop can however create basic "box" brushes that can be used for invisible entities, like triggers.
+
+***
 
 #### Config➡️Entity➡️Add
 Alt: `create`
@@ -272,6 +274,8 @@ Adds an entity.
 }
 ```
 
+***
+
 #### Config➡️Entity➡️Remove
 Alt: `delete`
 
@@ -285,17 +289,19 @@ Deletes entities with matching properties. Additional properties narrow down the
 }
 ```
 
+***
+
 #### Config➡️Entity➡️Modify
 Alt: `edit`
 
 Modifies entities with matching properties. Additional properties narrow down the filter. Supports regex in key and value.
 
-##### Config➡️Entity➡️Modify➡️add
+##### Config➡️Entity➡️Modify➡️Add
 Alt: `create`, `replace`, `set`
 
 Adds properties to the entity. Replaces existing.
 
-##### Config➡️Entity➡️Modify➡️remove
+##### Config➡️Entity➡️Modify➡️Remove
 Alt: `delete`
 
 Removes properties from the entity. Only the key is matched, the value can be left empty.
@@ -316,16 +322,166 @@ Removes properties from the entity. Only the key is matched, the value can be le
 }
 ```
 
-#### Config➡️Entity➡️*
-`* = Modify or Add`
+***
 
-When modifying or adding an entity, there are additional helpers, used as subsections, which make precise editing easier.
+#### Config➡️Entity➡️M/A
+`M/A = Modify or Add`
 
-##### Config➡️Entity➡️*➡️Functions
+When modifying or adding an entity, there are additional helpers, used as subsections, which simplify advanced editing.
 
-##### Config➡️Entity➡️*➡️Outputs
+#### Config➡️Entity➡️M/A➡️Functions
 
-##### Config➡️Entity➡️*➡️Flags
+##### delay_output
+Delays the named output until after the initial readyup timer completes.
+
+**Example - to delay the common outputs from logic_auto entity:**
+```
+"functions"
+{
+	"delay_output" "OnNewGame"
+	"delay_output" "OnMapSpawn"
+}
+```
+
+##### copy_model
+Copies the model value from the matched entity to this entity. Also copies "origin" if found. Care should be taken that only 1 entity matches.
+
+**Example - copy the model from the entity named "trigger_c1a2c_c1a3a" to this entity:**
+```
+"functions"
+{
+	"copy_model"
+	{
+		"targetname" "trigger_c1a2c_c1a3a"
+	}
+}
+```
+
+##### set_model
+Create a "box" model for this entity. This uses a workaround that runs after the map starts. Only usable for invisible brush entities.
+
+**Example - set by origin and size:**
+```
+"functions"
+{
+	"set_model"
+	{
+		"origin" "-1896 2104 -320"
+		"size" "64 16 191"
+	}
+}
+```
+**Example - set by 2 corners from, to:**
+```
+"functions"
+{
+	"set_model"
+	{
+		"from"	"544 -576 -672"
+		"to"	"-264 256 -776"
+	}
+}
+```
+
+***
+
+#### Config➡️Entity➡️M/A➡️Flags
+Removes or adds specific flags.
+
+> Tip: to get a spawnflag's number in hammer, make it the only one selected, then turn off smart edit.
+
+**Example - add num. 2048 and remove num. 1 spawnflags:**
+```
+"flags"
+{
+	"spawnflags"
+	{
+		"add" "2048"
+		"remove" "1"
+	}
+}
+```
+
+***
+
+#### Config➡️Entity➡️M/A➡️Outputs
+Allows adding, removing or modifying the matched entities' outputs.
+
+**Output keys:**
+| Key | Description | Default |
+|-----|-------------|---------|
+|output|output name|
+|target|target entity name|
+|input|target entity input|
+|parameter|optional parameter|`[none]`|
+|delay||0|
+|timestofire|-1 = no limit|1|
+
+##### Add
+
+**Example - parameter, delay and timestofire are defaulted:**
+```
+"outputs"
+{
+	"add"
+	{
+		"output"	"OnFullyOpen"
+		"target"	"!self"
+		"input"		"Lock"
+	}
+}
+```
+
+##### Remove
+
+**Example - remove all outputs where the input is "Close":**
+```
+"outputs"
+{
+	"remove"
+	{
+		"input" "Close"
+	}
+}
+```
+
+##### Modify
+
+**Example - replace input in an output matched by "target" and "input":**
+```
+"outputs"
+{
+	"modify"
+	{
+		"target" "c2a1a_c2a1b_changelevel"
+		"input" "ChangeLevel"
+		"replace"
+		{
+			"input" "Enable"
+		}
+	}
+}
+```
+**Advanced example - replace input in an output matched by searching target entity's properties:**
+```
+"outputs"
+{
+	"modify"
+	{
+		"input" "Enable"
+		"target"
+		{
+			"classname" "point_viewcontrol"
+		}
+		"replace"
+		{
+			"input" "EnableAll"
+		}
+	}
+}
+```
+
+***
 
 ### Config➡️Checkpoint
 
