@@ -154,7 +154,7 @@ When a condition is not found, the "define" list is searched. If the condition i
 | campaign | voting | string | The campaing, used as first category for map voting. |
 | chapter | voting | string | The chapter, used as second category for map voting.|
 | nextmap | core | string | Tells the mod which trigger_changelevel entities are allowed by comparing their map name with this value. Depending on the transitions in the map, can be specified to prevent players from backtracking. | ✔️ | ✔️
-| intro_type | core | string |  Used together with delayed entity outputs. `"freeze"` freezes players in place until everyone connects or the startup timer runs out, `"none"` - players walk around freely and `"fade"` - same as freeze but fades from black. ||| none |
+| intro_type | core | string |  Used together with delayed entity outputs. <br>`"freeze"` - freezes players in place until everyone connects or the startup timer runs out <br>`"none"` - players walk around freely <br>`"fade"` - same as freeze but holds the screen black. ||| none |
 | voting_skip_to | voting | string | If this is an intro map, set the map a successful skip vote will change to. |
 | voting_skip_autostart | voting | bool | If this is an intro map, whether to start a skip vote automatically. ||| 0 |
 | allow_server_download | workshop manager | bool | `1` to use direct server download for workshop maps. Not recommended - see "Authoring maps for SourceCoop". ||| 0 |
