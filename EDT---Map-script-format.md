@@ -187,15 +187,15 @@ For example, the base config can do a specific action, only if the define is set
 	#if
 	{
 		"all_is_pizza" "1"
-	}
-	#then
-	{
-		"modify"
+		#then
 		{
-			"model" "/.*/"
-			"set"
+			"modify"
 			{
-				"model" "models/props_junk/interdimensional_pizza.mdl"
+				"model" "/.*/"
+				"set"
+				{
+					"model" "models/props_junk/interdimensional_pizza.mdl"
+				}
 			}
 		}
 	}
