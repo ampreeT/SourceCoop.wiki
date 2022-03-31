@@ -127,4 +127,5 @@ Since not everyone may enjoy all the extra functionality this project provides, 
 
 * Workshop manager
 > Kicks players who are missing workshop maps with a custom message. Can be disabled per map in edt. Overrides net_maxfilesize.  
-`sourcecoop_workshop_message` The message to display to players missing workshop maps. Supported placeholders: {BSPNAME}
+`sourcecoop_workshop_message` The message to display to players missing workshop maps.  
+Supported placeholders: {BSPNAME}
