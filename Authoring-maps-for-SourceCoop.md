@@ -37,15 +37,14 @@ You may also automate this:
     * With old UI: `-oldgameui -dev +maxplayers 2 +sv_lan 1`
     * With new UI: `-dev +maxplayers 2 +sv_lan 1`
 
+[[images/compilepal_game.png]]
+
 > While we haven't had any issues, and many people have used this method before, technically Sourcemod/Metamod do add custom DLLs to your game. By launching with `-insecure`, you can be sure you won't ever get a VAC Ban if Valve changes their mind. This will prevent you from playing on secured servers though. In any case, you can always stop the mod from loading by renaming the addons folder.
 
 > Adding `-dev` to launch options prevents background maps from loading, which, in multiplayer, can lead to unforseen consequences, _er bugs_.
 
-
-[[images/compilepal_game.png]]
-
-> Compile Pal has a useful parameter called Hijack, which automatically restarts the map in game after it's done compiling.
-As you can see, many parameters are already predefined, so we add the remaining 2 manually.
+> Compile Pal has a useful parameter called Hijack, which automatically restarts the map in game after it's done compiling.  
+As you can see above, many parameters are already predefined, so we add the remaining manually.
 
 # Publishing
 #### Pack the .edt file to your .bsp file.
