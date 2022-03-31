@@ -6,17 +6,9 @@ Perhaps you'd like to have your levels hosted on a server, so you don't have to 
 
 # Getting started
 #### Install SourceCoop to your game directory. 
-The steps are identical to a typical installation on a [server](https://steamcommunity.com/sharedfiles/filedetails/?id=2200247356). The only difference is, you'll be using your game instead.
-1. Download build 1133 of Metamod:Source.
-Direct Link:
-[Windows](https://mms.alliedmods.net/mmsdrop/1.11/mmsource-1.11.0-git1133-windows.zip) | [Linux](https://mms.alliedmods.net/mmsdrop/1.11/mmsource-1.11.0-git1133-linux.tar.gz)
-2. Download build 6608 of Sourcemod.
-Direct Link:
-[Windows](https://sm.alliedmods.net/smdrop/1.11/sourcemod-1.11.0-git6608-windows.zip) | [Linux](https://sm.alliedmods.net/smdrop/1.11/sourcemod-1.11.0-git6608-linux.tar.gz)
-3. Download build detours15-sm110 of DHooks-detours.
-[Direct Link](https://github.com/peace-maker/DHooks2/releases/download/v2.2.0-detours15/dhooks-2.2.0-detours15-sm110.zip)
-4. Download [SourceCoop](https://github.com/ampreeT/SourceCoop/releases/latest)
-5. Extract all downloaded archives under "Black Mesa/bms".
+The steps are identical to a typical installation on a server. The only difference is, you'll be using your game instead.
+1. Download required archives as written in the [guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2200247356).
+2. Extract all downloaded archives under "Black Mesa/bms".
 
 > _Tip: to uninstall, just delete the addons folder._
 
