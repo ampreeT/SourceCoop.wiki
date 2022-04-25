@@ -14,9 +14,9 @@ mp_timelimit 0
 // changes maps in empty server
 mp_mapcycle_empty_timeout_seconds 3600
 
-// loop back to the first map after finishing a campaign
-// don't set if you want to use nextmap instead
-sourcecoop_homemap "bm_c0a0a"
+// Uncomment to loop back to the first map after finishing a campaign
+// Leave commented to use nextmap (mapcycle) instead
+// sourcecoop_homemap "bm_c0a0a"
 
 rcon_password "" // disable rcon
 sv_tags "custom, coop, sourcecoop"
