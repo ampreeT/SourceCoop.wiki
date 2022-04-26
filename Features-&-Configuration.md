@@ -24,7 +24,7 @@ These features can additionally be toggled with a command. The syntax is `source
 
 > `INSTANCE_ITEMS_NORESET` If enabled, won't 'respawn' picked up items after death.  
 
-> `KEEP_EQUIPMENT` Makes players spawn with previously picked up equipment (suit, weapons)  
+> `KEEP_EQUIPMENT` Makes players spawn with previously picked up equipment (suit, weapons). Global for all players.  
 
 > `STRIP_DEFAULT_EQUIPMENT`  
 
@@ -41,6 +41,9 @@ These features can additionally be toggled with a command. The syntax is `source
 > `AUTODETECT_MAP_END` Detects singleplayer map endings based on point_clientcommand entity and changes the map. At first, checks if sourcecoop_homemap is set (see below), then checks if nextmap is set. If none are set, does nothing.  
 
 > `CHANGELEVEL_FX` Show visual effects (spawn particles) at level change locations.
+
+> `TRANSFER_PLAYER_STATE` Enables player persistence through level changes. Currently, players will carry over their equipment, hp and suit charge
+for the first spawn point (checkpoint) in the map. Afterwards, the default map equipment is used.
 
 #### Configuration convars
 These can be modified in server.cfg as well.
