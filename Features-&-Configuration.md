@@ -13,8 +13,9 @@ These are only enabled on coop maps (e.g. maps that have an edt file).
 * Fixed and enhanced changelevel triggers
 
 #### Togglable coop features
-
-These features can additionally be toggled with a command. The syntax is `sourcecoop_ft <FEATURE> <1/0>`. A collection of these commands can simply be put in server.cfg, which will load on each mapchange and override the map's defaults. Included map scripts already come pre-configured, so this configuration is optional.
+These features are usually configured per map in edt configs. Server configuration is optional and could negatively affect some maps.  
+The syntax is `sourcecoop_ft <FEATURE> <1/0>`.  
+A collection of these commands can simply be put in server.cfg, which will load on each map-change and override the map's configuration.
 
 > `FIRSTPERSON_DEATHCAM` Re-Enables first person death camera.  
 
@@ -46,7 +47,7 @@ These features can additionally be toggled with a command. The syntax is `source
 for the first spawn point (checkpoint) in the map. Afterwards, the default map equipment is used.
 
 #### Configuration convars
-These can be modified in server.cfg as well.
+Intended to be modified by servers in server.cfg.
 > `sourcecoop_respawntime` Sets player respawn time in seconds. This can only be used for making respawn times quicker, not longer. Set to 0 to use the game's default.  
 > Default: 2.0
 
@@ -84,7 +85,7 @@ These are always enabled as long as the plugin is running and consist mainly of 
 * Fixed NPCs not being able to shoot with anything but the shotgun
 * Fixed friendly NPCs not triggering 'player ally only' triggers
 * Fixed UpdateEnemyMemory input when targeting a player
-* ~~Fixed NPCs not pushing players away from their scripted path, resulting in stuckage~~
+* Fixed NPCs not pushing players away from their scripted path, resulting in stuckage
 * Fixed Gargantua 'ChasePlayer' input
 * Fixed Gargantua performance issues
 * Fixed Ichtyosair NPC crash
