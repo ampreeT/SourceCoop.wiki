@@ -44,7 +44,7 @@ A collection of these commands can simply be put in server.cfg, which will load 
 > `CHANGELEVEL_FX` Show visual effects (spawn particles) at level change locations.
 
 > `TRANSFER_PLAYER_STATE` Enables player persistence through level changes. Currently, players will carry over their equipment, hp and suit charge
-for the first spawn point (checkpoint) in the map. Afterwards, the default map equipment is used.
+for the first spawn point (checkpoint) in the map. Afterwards, the default map equipment is used. 
 
 #### Configuration convars
 Intended to be modified by servers in server.cfg.
@@ -71,6 +71,18 @@ Intended to be modified by servers in server.cfg.
 
 > `sourcecoop_homemap` The map to return to after finishing a campaign/map.  
 > Default:
+
+> `sourcecoop_survival_mode` Sets survival mode. 0 = off. 1 will respawn players if all are dead, 2 will restart the map.  
+> Default: 0
+
+> `sourcecoop_survival_respawn` Whether to respawn dead players at checkpoints.  
+> Default: 1
+
+> `sourcecoop_survival_spawn_timeout` Number of seconds after the map starts (after initial timer) to allow spawning in, or -1 for no time limit. Do not use too low values so players have some time to join in.  
+> Default: -1
+
+> `sourcecoop_next_stuck` Prevents using stuck for this many seconds after using.  
+> Default: 60
 
 > `sourcecoop_debug` Sets debug logging options    
 > Default: 0
@@ -101,26 +113,56 @@ These are always enabled as long as the plugin is running and consist mainly of 
 * Fixed ai_goal_* entities
 * Fixed func_rotating entity's "Bad SetLocalAngles" error
 
+#### Server commands
+`sc_ft` - Command for toggling plugin features on/off.
+
+`sourcecoop_dump` (Server console only) Command for dumping map entities to a file.
+
+`sc_save` - Exports last saved player equipment state. Equipment state is saved at the end of a map, so this wil record the state as of the start of a map.
+
+`sc_load` - Imports saved data from file and attempts to equip each player (if they were present when the data was saved).
+
+`sc_clear` - Clear persisted equipment and equip players with the map defaults.
+
+#### Player commands
+`stuck`, `unstuck` - Unstucks stuck players.
+
 # Addons
 Since not everyone may enjoy all the extra functionality this project provides, or wants to use their own solution, we have split extra functionality to their separate plugins.
 
-* Thirdperson
-> Enables thirdperson via `!thirdperson` chat command, `thirdperson` command or coop menu. Beware that for this to work, it enables cheats on the client, but not the server, so it should be relatively safe for coop setting. It also has a enable convar called `sourcecoop_thirdperson_enabled`.  
+## Thirdperson
+Enables thirdperson via `!thirdperson` chat command, `thirdperson` command or coop menu. Beware that for this to work, it enables cheats on the client, but not the server, so it should be relatively safe for coop setting. It also has a enable convar called `sourcecoop_thirdperson_enabled`.  
 > **As of BM 1.5, using thirdperson glitches some weapon animations due to prediction, thus it's no longer recommended to use.**
 
-* Scoring
-> Gives players score for killing NPCs in the scoreboard and shows who killed who.  
-> Scoring display can be individually toggled in coop menu, which is saved in cookies. The default can be set by convar `sourcecoop_killfeed_default`.
+## Scoring
+Gives players score for killing NPCs in the scoreboard and shows who killed who.  
 
-* Voting
-> As the name indicates, provides specific voting functionality via coop menu and chat commands - `/skipintro`, `/changemap`, `/restartmap`. The vote map list is automatically built from available .edt config files. The list can be manually reloaded with `sc_reload_maps` or can be set to reload on mapchange with `sourcecoop_voting_autoreload 1` (this however prolongs mapchanges due to file scanning)
+Scoring display can be individually toggled in coop menu, which is saved in cookies. The default can be set by convar `sourcecoop_killfeed_default`.
 
-* Killsounds
-> Plays a confirmation sound after killing a NPC.  
-> Killsounds can be individually toggled in coop menu, which is saved in cookies. The default can be set by convar `sourcecoop_ks_default`.
+## Voting
+As the name indicates, provides specific voting functionality via coop menu and player commands. The vote-map list is automatically built from available .edt config files. The list can be manually reloaded with `sc_reload_maps` or can be set to reload on mapchange with `sourcecoop_voting_autoreload 1` (this however prolongs mapchanges due to file scanning)
+##### Player commands
+`/skipintro` Starts a skip intro vote  
+`/restartmap` Starts a restart map vote  
+`/changemap` Shows a menu for changing maps  
+`/survival` Starts a survival vote
+##### Commands
+`sc_reload_maps` Reloads all entries in the votemap menu from storage
+##### ConVars
+`sourcecoop_voting_autoreload` Sets whether to reload all votemap menu entries on mapchange, which can prolong map loading times.  
+`sourcecoop_voting_skipintro` Allow skip intro voting?  
+`sourcecoop_voting_restartmap` Allow restart map voting?  
+`sourcecoop_voting_changemap` Allow change map voting?  
+`sourcecoop_voting_survival` Allow survival mode voting? Use one of values from sourcecoop_survival_mode to select the mode to vote for.
 
-* Difficulty
-> Provides NPC difficulty scaling (damage dealt and damage received), convars:  
+## Killsounds
+Plays a confirmation sound after killing a NPC.  
+
+Killsounds can be individually toggled in coop menu, which is saved in cookies. The default can be set by convar `sourcecoop_ks_default`.
+
+## Difficulty
+Provides NPC difficulty scaling (damage dealt and damage received)
+##### ConVars
 `sourcecoop_difficulty` Sets the difficulty - from 0 (base difficulty) and up.  
 `sourcecoop_difficulty_auto` Sets automatic difficulty mode. -1 disables. 0 balances difficulty between min and max convars. Values above 0 set the difficulty increment per player, ignoring the min and max cvars.  
 `sourcecoop_difficulty_auto_min` When automatic difficulty mode is set to 0, this is the difficulty at 1 player.  
@@ -129,7 +171,16 @@ Since not everyone may enjoy all the extra functionality this project provides, 
 `sourcecoop_difficulty_ignoredmgto` List of classnames where player->npc damage is exempt from difficulty scaling. Separated by semicolon.  
 `sourcecoop_difficulty_ignoredmgfrom` List of classnames where npc->player damage is exempt from difficulty scaling. Separated by semicolon.
 
-* Workshop manager
-> Kicks players who are missing workshop maps with a custom message. Can be disabled per map in edt. Overrides net_maxfilesize.  
-`sourcecoop_workshop_message` The message to display to players missing workshop maps.  
-Supported placeholders: {BSPNAME}
+## Revive
+Enables revive by pressing <USE> while looking at player ragdoll.
+##### Commands
+`sc_revive` | ADMFLAG_ROOT | Force respawn player.
+##### ConVars
+`sourcecoop_revive_time` Sets time that you have to hold E to revive.  
+`sourcecoop_revive_score` Sets score to give for reviving a player.  
+`sourcecoop_revive_messages` Shows messages such as You have started reviving x.
+
+## Workshop manager
+Kicks players who are missing workshop maps with a custom message. Can be disabled per map in edt. Overrides net_maxfilesize.  
+##### ConVars
+`sourcecoop_workshop_message` The message to display to players missing workshop maps. Supported placeholders: {BSPNAME}
