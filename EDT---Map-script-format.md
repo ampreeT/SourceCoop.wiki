@@ -491,6 +491,7 @@ Allows adding, removing or modifying the matched entities' outputs.
 | use_map_spawnpoint | core | bool | Add spawn point from map as the first checkpoint (currently just info_player_start). | | | 0 |
 | use_map_autosave | core | bool | Add autosave from map as checkpoints (currently just trigger_autosave). | | | 0 |
 | strict_order | core | bool | Whether checkpoints must activate in the same order as defined. Not applicable if using use_map_autosave. | | | 1 |
+| respawn_on_logic_autosave | core | bool | Whether to respawn players on logic_autosave in survival mode. | | | 1 |
 
 #### Config➡️Checkpoint➡️*Checkpoint name*
 
@@ -506,6 +507,7 @@ Allows adding, removing or modifying the matched entities' outputs.
 | portal | core | vector | Location of the portal teleporter to spawn when this checkpoint becomes active. | | | |
 | bringall | core | bool | Teleport all players here upon activation. | | | 0 |
 | bringall_radius | core | float | Maximum range from the destination a player is allowed to be in order to not be teleported by bringall. | | | 0 |
+| respawn | core | bool | Respawn dead players when activated in survival mode? | | | 0 |
 
 **Example:**
 ```
