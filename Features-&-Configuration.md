@@ -13,9 +13,9 @@ These are only enabled on coop maps (e.g. maps that have an edt file).
 * Fixed and enhanced changelevel triggers
 
 #### Togglable coop features
+Syntax: `sourcecoop_ft <FEATURE> <1/0>`.  
 These features are usually configured per map in edt configs. Server configuration is optional and could negatively affect some maps.  
-The syntax is `sourcecoop_ft <FEATURE> <1/0>`.  
-A collection of these commands can simply be put in server.cfg, which will load on each map-change and override the map's configuration.
+A collection of these commands can simply be put in server.cfg, which will load on each map-change and override the map's default configuration.
 
 > `FIRSTPERSON_DEATHCAM` Re-Enables first person death camera.  
 
@@ -113,6 +113,7 @@ These are always enabled as long as the plugin is running and consist mainly of 
 * Fixed ai_goal_* entities
 * Fixed func_rotating entity's "Bad SetLocalAngles" error
 
+## Commands
 #### Server commands
 `sc_ft` - Command for toggling plugin features on/off.
 
@@ -125,7 +126,7 @@ These are always enabled as long as the plugin is running and consist mainly of 
 `sc_clear` - Clear persisted equipment and equip players with the map defaults.
 
 #### Player commands
-`stuck`, `unstuck` - Unstucks stuck players.
+`/stuck`, `/unstuck` - Unstucks stuck players.
 
 # Addons
 Since not everyone may enjoy all the extra functionality this project provides, or wants to use their own solution, we have split extra functionality to their separate plugins.
@@ -146,7 +147,7 @@ As the name indicates, provides specific voting functionality via coop menu and 
 `/restartmap` Starts a restart map vote  
 `/changemap` Shows a menu for changing maps  
 `/survival` Starts a survival vote
-##### Commands
+##### Server commands
 `sc_reload_maps` Reloads all entries in the votemap menu from storage
 ##### ConVars
 `sourcecoop_voting_autoreload` Sets whether to reload all votemap menu entries on mapchange, which can prolong map loading times.  
@@ -174,7 +175,7 @@ Provides NPC difficulty scaling (damage dealt and damage received)
 ## Revive
 Enables revive by pressing <USE> while looking at player ragdoll.
 ##### Commands
-`sc_revive` | ADMFLAG_ROOT | Force respawn player.
+`sc_revive` Force respawn player.
 ##### ConVars
 `sourcecoop_revive_time` Sets time that you have to hold E to revive.  
 `sourcecoop_revive_score` Sets score to give for reviving a player.  
