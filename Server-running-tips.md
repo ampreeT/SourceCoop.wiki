@@ -5,6 +5,9 @@
 // and puts an arrow above their head (srccoop handles team switching)
 mp_teamplay 1
 
+// set 1 if you hate your friends
+mp_friendlyfire 0
+
 // avoids glitchy sprinting weapon animations
 sv_always_run 1
 
