@@ -64,13 +64,13 @@ It is recommended to manually define checkpoints in edt. Many additional feature
 However, simple checkpoints can be entity based if `use_map_autosave` is set. This way, all trigger_autosave entities are imported as checkpoints. When first touched by player, the location and angles are saved and the checkpoint is activated.
 
 ### Transitions
-Transitioning to new maps is similar to singleplayer - by trigger_changelevel with some differences.
+Transitioning to new maps is similar to singleplayer - by `trigger_changelevel` with some differences.
 
 Entities and player location are not currently transitioned. Only the player state (health, suit, items) is, if enabled.
 Using the `ChangeLevel` input changes level instantly, however if using as a touch trigger, a variable length timer is displayed that reacts to the number of players that touched it.
 
 ### Ending
-To end the current map / map series and allow new one to start, use game_end entity.
+To end the current map / map series and allow new one to start, use `game_end` entity.
 
 ## Adapted entities
 ### point_viewcontrol
