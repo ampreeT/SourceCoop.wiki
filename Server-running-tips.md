@@ -35,7 +35,7 @@ E.g. for the official campaign: `bm_c0a0a`
 Adding workshop content is relatively easy. Of course, you can't add everything. Each map has to be supported by SourceCoop or have support built-in.
 
 * [Officially supported maps](https://steamcommunity.com/sharedfiles/filedetails/?id=2375865650)
-* [[Additional information about workshop in Black Mesa|Authoring-maps-for-SourceCoop#workshop-vs-server-hosting-important]]
+* [[Additional information about workshop in Black Mesa|Authoring-maps-for-SourceCoop#workshop]]
 ### Guide
 > On linux, first copy steamclient.so from steamcmd/linux32 to your server's bin folder. Backup in case.
 1. Create `subscribed_file_ids.txt` under `<server>/bms`.
