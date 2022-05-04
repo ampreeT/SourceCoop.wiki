@@ -10,7 +10,7 @@
   * Sourcepawn: Spcomp Path  
   `...\Black Mesa Dedicated Server\bms\addons\sourcemod\scripting\spcomp.exe`
 * Right click srccoop.sp and set it as main.
-* Ready for developing!
+* Happy developing!
 
 ***
 
