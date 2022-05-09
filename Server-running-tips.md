@@ -8,8 +8,8 @@ mp_teamplay 1
 // set 1 if you hate your friends
 mp_friendlyfire 0
 
-// avoids glitchy sprinting weapon animations
-sv_always_run 1
+// setting 1 disables sprinting
+sv_always_run 0
 
 // disables map timelimit
 mp_timelimit 0
