@@ -180,16 +180,23 @@ Provides NPC difficulty scaling (damage dealt and damage received)
 
 ##
 ### Revive
-Enables revive by pressing `USE` while looking at player ragdoll.
+Enables revive by pressing `USE` while looking at player ragdoll in survival mode. Adds effects to ragdolls to improve visibility.
 ##### Commands
 `sc_revive` Force respawn player.
 ##### ConVars
 `sourcecoop_revive_time` Sets time that you have to hold E to revive.  
 `sourcecoop_revive_score` Sets score to give for reviving a player.  
-`sourcecoop_revive_messages` Shows messages such as You have started reviving x.
+`sourcecoop_revive_messages` Shows messages such as You have started reviving x.  
+`sourcecoop_revive_ragdoll_particle` Particle name to improve players' ragdoll visibility. Empty to disable.
 
 ##
 ### Workshop manager
 Kicks players who are missing workshop maps with a custom message. Can be disabled per map in edt. Overrides net_maxfilesize.  
 ##### ConVars
 `sourcecoop_workshop_message` The message to display to players missing workshop maps. Supported placeholders: {BSPNAME}
+
+##
+### Landing screen
+Displays an overlay during the initial team select screen - by default the included SourceCoop logo.
+##### ConVars
+`sourcecoop_logo_material` default "sourcecoop/landing_screen", .vmt and .vtf files under this name are automatically downloaded to players.
