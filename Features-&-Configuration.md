@@ -200,3 +200,7 @@ Kicks players who are missing workshop maps with a custom message. Can be disabl
 Displays an overlay during the initial team select screen - by default the included SourceCoop logo.
 ##### ConVars
 `sourcecoop_logo_material` default "sourcecoop/landing_screen", .vmt and .vtf files under this name are automatically downloaded to players.
+
+##
+### Effects fix
+Client side damage effects fix for all weapons. Spawns missing blood particles. Respects `violence_ablood` and `violence_hblood` convars.
