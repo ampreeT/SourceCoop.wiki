@@ -37,7 +37,7 @@ Adding workshop content is relatively easy. Of course, you can't add everything.
 * [Officially supported maps](https://steamcommunity.com/sharedfiles/filedetails/?id=2375865650)
 * [[Additional information about workshop in Black Mesa|Authoring-maps-for-SourceCoop#workshop]]
 ### Guide
-> On linux, first copy steamclient.so from steamcmd/linux32 to your server's bin folder. Backup in case.
+- If using linux, first copy steamclient.so from steamcmd/linux32 to your server's bin folder. Backup in case.
 1. Create `subscribed_file_ids.txt` under `<server>/bms`.
 2. Add a workshop item id per line. It is part of the url when viewing the workshop. Unfurtunately, collections are not supported.
 3. Restart your server. You should see each item begin downloading or updating.
@@ -47,6 +47,8 @@ Adding workshop content is relatively easy. Of course, you can't add everything.
 > Downloaded VPKs are saved in `<server>/bms/addons/content/<App Id>/<Workshop Id>/`
 
 > Need to find the map name if not provided by the author? Try `maps *`  or use GCFScape to look inside the VPK.
+
+> Workshop maps won't be available for menu voting until first map change or `sc_reload_maps` is issued (depending on your configuration). Additionally, any maps with embedded SourceCoop configs need to be launched manually once, in order to be cached.
 
 ## Third party plugins
 We recommend the following plugins to run alongside SourceCoop.
