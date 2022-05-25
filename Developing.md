@@ -1,7 +1,7 @@
 ## Using Visual Studio Code (recommended)
-* Download [VSCode](https://code.visualstudio.com/)
+* Install [VSCode](https://code.visualstudio.com/)
 * Install SourcePawn by Sarrus extension from the marketplace
-* Open SourceCoop root folder (cloned of forked)
+* Clone or fork SourceCoop and open it as a folder
 * Edit the extension settings
   * Sourcepawn: Output Directory Path  
   `...\Black Mesa Dedicated Server\bms\addons\sourcemod\plugins/`
