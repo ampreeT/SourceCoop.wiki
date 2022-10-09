@@ -36,7 +36,7 @@ Adding workshop content is relatively easy. Of course, you can't add everything.
 
 * [Officially supported maps](https://steamcommunity.com/sharedfiles/filedetails/?id=2375865650)
 * [[Additional information about workshop in Black Mesa|Authoring-maps-for-SourceCoop#workshop]]
-### Guide
+### Workshop guide
 - If using linux, first copy steamclient.so from steamcmd/linux32 to your server's bin folder. Backup in case.
 1. Create `subscribed_file_ids.txt` under `<server>/bms`.
 2. Add a workshop item id per line. It is part of the url when viewing the workshop. Unfurtunately, collections are not supported.
