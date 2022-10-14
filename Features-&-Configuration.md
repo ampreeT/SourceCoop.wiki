@@ -191,7 +191,7 @@ Enables revive by pressing `USE` while looking at player ragdoll in survival mod
 
 ##
 ### Workshop manager
-Kicks players who are missing workshop maps with a custom message. Can be disabled per map in edt. Overrides net_maxfilesize.  
+Kicks players who are missing workshop maps with a custom message. Can be disabled per map in edt. Overrides net_maxfilesize. Does not currently work if fastdl is enabled.  
 ##### ConVars
 `sourcecoop_workshop_message` The message to display to players missing workshop maps. Supported placeholders: {BSPNAME}
 
