@@ -10,11 +10,11 @@
 * Install SourcePawn by Sarrus extension from the marketplace
 * Edit the extension settings
   * Sourcepawn: Output Directory Path  
-  `...\Black Mesa Dedicated Server\bms\addons\sourcemod\plugins/`
+  _Example:_ `...\Black Mesa Dedicated Server\bms\addons\sourcemod\plugins/`
   * Sourcepawn: Sourcemod Home  
-  `...\Black Mesa Dedicated Server\bms\addons\sourcemod\scripting\include`
+  _Example:_ `...\Black Mesa Dedicated Server\bms\addons\sourcemod\scripting\include`
   * Sourcepawn: Spcomp Path  
-  `...\Black Mesa Dedicated Server\bms\addons\sourcemod\scripting\spcomp.exe`
+  _Example:_ `...\Black Mesa Dedicated Server\bms\addons\sourcemod\scripting\spcomp.exe`
 * Right click srccoop.sp and set it as main.
 * Happy developing!
 
