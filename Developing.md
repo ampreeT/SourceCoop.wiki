@@ -1,7 +1,13 @@
+### Prerequisites
+* The game's 'Dedicated server' installed (directly via Steam or SteamCMD).
+* Recommended versions of Metamod:Source and Sourcemod installed.
+
 ## Using Visual Studio Code (recommended)
 * Install [VSCode](https://code.visualstudio.com/)
-* Install SourcePawn by Sarrus extension from the marketplace
 * Clone or fork SourceCoop and open it as a folder
+* Manually copy `gamecontent_*` contents to your server's game root directory (where gameinfo.txt is located).
+* Manually copy `configs`, `data`, and `gamedata` over to your Sourcemod directory.
+* Install SourcePawn by Sarrus extension from the marketplace
 * Edit the extension settings
   * Sourcepawn: Output Directory Path  
   `...\Black Mesa Dedicated Server\bms\addons\sourcemod\plugins/`
