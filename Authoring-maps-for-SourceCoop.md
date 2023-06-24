@@ -103,7 +103,7 @@ This entity may be used to trigger respawning dead players in survival mode (as 
 ## Extras
 
 ### Custom models
-Any model can be used for NPCs by specifying the `model` property on the entity. Keep in mind the default NPC models carry a lot of information, like sounds, animation events that are used by game code, etc. The overriding model's activity names should correspond as well.
+Any model can be used for NPCs by specifying the `custommodel` property on the entity. Keep in mind the default NPC models carry a lot of information, like sounds, animation events that are used by game code, etc. The overriding model's activity names should correspond as well.
 
 ## Known issues
 * env_screenoverlay shows to all players once activated
