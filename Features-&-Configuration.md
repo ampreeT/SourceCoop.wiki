@@ -204,3 +204,24 @@ Displays an overlay during the initial team select screen - by default the inclu
 ##
 ### Effects fix
 Client side damage effects fix for all weapons. Spawns missing blood particles. Respects `violence_ablood` and `violence_hblood` convars.
+
+##
+### FPD (First person death)
+Adds death screen fade and an accurate first person death camera moving with your actual server-side ragdoll (created by the main plugin). What you see / where you are is in sync with how other players see you!
+
+If player toggle is enabled, FPD can be individually toggled in coop menu, which is saved in cookies. The default uses current state of the "FIRSTPERSON_DEATHCAM" feature.
+
+##### ConVars
+`sourcecoop_fpd_fade_ms` default "1500", Duration in milliseconds to fade first-person death screen to black. 0 to disable.  
+`sourcecoop_fpd_player_toggle` default "1", Enable players to choose death camera option regardless of server/map settings.
+
+##
+### Unstuck
+Provides unstuck command by teleporting players to the active checkpoint.
+
+##### Player commands
+`/stuck`  
+`/unstuck`  
+
+##### ConVars
+`sourcecoop_next_stuck` default "60.0", Prevents using stuck for this many seconds after using.
