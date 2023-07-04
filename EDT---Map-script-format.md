@@ -173,7 +173,7 @@ Sets up enabled plugin [features](Features-&-Configuration) for the map. Usually
 
 ### Config➡️Define
 
-Sets up defines, which consist of a name and value (like convars). Usually setup in base configs and overridden in map config to simplify the configuration between the two.
+Sets up defines, which consist of a name and value (like convars). Usually setup in base configs and overridden in map config as a form of communication between the two.
 For example, the base config can do a specific action, only if the define is set to 1. The map config can override the define to 0 to prevent the action.
 
 **Example - base/pizza_base.edt:**
@@ -411,16 +411,16 @@ Allows adding, removing or modifying the matched entities' outputs.
 **Output keys:**
 | Key | Description | Default |
 |-----|-------------|---------|
-|output|output name|
-|target|target entity name|
-|input|target entity input|
-|parameter|optional parameter|`[none]`|
-|delay||0|
-|timestofire|-1 = no limit|1|
+|output|Output name|
+|target|Target entity name|
+|input|Target entity input|
+|parameter|Optional parameter|`[none]`|
+|delay|Delay in secs|0|
+|timestofire|Number of fires before removing itself. -1 = no limit|1|
 
 ##### Add
 
-**Example - parameter, delay and timestofire are defaulted:**
+**Example - add an output. Parameter, delay and timestofire are defaulted:**
 ```
 "outputs"
 {
@@ -463,7 +463,7 @@ Allows adding, removing or modifying the matched entities' outputs.
 	}
 }
 ```
-**Advanced example - replace input in an output matched by searching target entity's properties:**
+**Advanced example - replace input in an output matched by searching potential target entity's properties:**
 ```
 "outputs"
 {
