@@ -509,7 +509,7 @@ Allows adding, removing or modifying the matched entities' outputs.
 | bringall_radius | core | float | Maximum range from the destination a player is allowed to be in order to not be teleported by bringall. | | | 0 |
 | respawn | core | bool | Respawn dead players when activated in survival mode? | | | 0 |
 
-**Example:**
+**Example - add spawn point and 1 checkpoint, in addition to any checkpoints imported from map:**
 ```
 "checkpoint"
 {
