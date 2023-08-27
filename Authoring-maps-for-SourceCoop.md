@@ -16,7 +16,7 @@ The steps are identical to a typical installation on a server. The only differen
 1. Download required archives as written in the [guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2200247356).
 2. Extract all downloaded archives under "Black Mesa/bms".
 
-> _Tip: to uninstall, just delete the addons folder._
+> _Tip: to uninstall, just delete the Black Mesa/bms/**addons** folder._
 
 #### 2. Create an .edt file for your map.
 This will let the mod know, that it's a co-op map.
