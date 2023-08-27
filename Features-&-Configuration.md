@@ -85,7 +85,7 @@ Intended to be modified by servers in server.cfg.
 > Default: 0
 
 ## Always On features & fixes
-These are always enabled as long as the plugin is running and consist mainly of crash-fixes and game functionality patches.
+These are always enabled as long as the plugin is running and consist mainly of crash fixes and game functionality patches.
 
 * Re-Enabled flashlight, so it can be toggled with mp_flashlight convar
 * Scripted scenes now filter for all players
@@ -114,22 +114,22 @@ These are always enabled as long as the plugin is running and consist mainly of 
 #### Server commands
 `sc_ft` - Command for toggling plugin features on/off.
 
-`sc_dump` (Server console only) Command for dumping map entities to a file.
+`sc_dump` (Server console only) Command for dumping map entities to a file as they were loaded from the .bsp file.
 
-`sc_save` - Exports last saved player equipment state. Equipment state is saved at the end of a map, so this wil record the state as of the start of a map.
+`sc_save <filename>` - Exports all player's equipment and state to a file. If a player is not alive, their equipment at the start of the map is saved instead.
 
-`sc_load` - Imports saved data from file and attempts to equip each player (if they were present when the data was saved).
+`sc_load <filename>` - Imports saved data from file and attempts to equip each player (if they were present when the data was saved).
 
-`sc_clear` - Clear persisted equipment and equip players with the map defaults.
+`sc_clear` - Clear persisted equipment and equip players with the map defaults. Does not remove saved files.
 
 #### Player commands
 `/stuck`, `/unstuck` - Unstucks stuck players.
 
-#
-# Addons
-Since not everyone may enjoy all the extra functionality this project provides, or wants to use their own solution, we have split extra functionality to their separate plugins.
 
-##
+# Addons
+Since not everyone may enjoy all the extra functionality this project provides, or wants to use their own solutions, we provide additional functionality as separate plugins.
+
+
 ### Thirdperson
 Enables thirdperson via `!thirdperson` chat command, `thirdperson` command or coop menu. Beware that for this to work, it enables cheats on the client, but not the server, so it should be relatively safe for coop setting. It also has a enable convar called `sourcecoop_thirdperson_enabled`.  
 > **As of BM 1.5, using thirdperson glitches some weapon animations due to prediction, thus it's no longer recommended to use.**
@@ -188,7 +188,7 @@ Enables revive by pressing `USE` while looking at player ragdoll in survival mod
 
 ##
 ### Workshop manager
-Kicks players who are missing workshop maps with a custom message. Can be disabled per map in edt. Overrides net_maxfilesize. Does not currently work if fastdl is enabled.  
+Kicks players who are missing workshop maps with a custom message. Can be disabled per map in edt. Overrides net_maxfilesize to very large value. Does not currently work if fastdl is enabled.  
 ##### ConVars
 `sourcecoop_workshop_message` The message to display to players missing workshop maps. Supported placeholders: {BSPNAME}
 
