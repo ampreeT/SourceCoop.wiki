@@ -64,7 +64,7 @@ Regex is supported in most properties that match some value.
 **Examples:**
 | Regex | Description |
 |-------|-------------|
-| "/^(suit\|weapons\|ammo)$/" | Matches the values "suit", "weapon" or "ammo" |
+| "/^(suit\|weapons\|ammo)$/" | Matches the values "suit", "weapons" or "ammo" |
 | "/^snds_conveyors/" | Matches all values starting with "snds_conveyors" |
 | "/.*/" | Matches all possible values |
 
