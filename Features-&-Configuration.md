@@ -122,9 +122,6 @@ These are always enabled as long as the plugin is running and consist mainly of 
 
 `sc_clear` - Clear persisted equipment and equip players with the map defaults. Does not remove saved files.
 
-#### Player commands
-`/stuck`, `/unstuck` - Unstucks stuck players.
-
 
 # Addons
 Since not everyone may enjoy all the extra functionality this project provides, or wants to use their own solutions, we provide additional functionality as separate plugins.
