@@ -81,7 +81,7 @@ Intended to be modified by servers in server.cfg.
 > `sourcecoop_survival_spawn_timeout` Number of seconds after the map starts (after initial timer) to allow spawning in, or -1 for no time limit. Do not use too low values so players have some time to join in.  
 > Default: -1
 
-> `sourcecoop_debug` Sets debug logging options    
+> `sourcecoop_debug` Sets debug logging options. In order to use this, the plugin has to be compiled with debugging enabled -- release builds are not.    
 > Default: 0
 
 ## Always On features & fixes
