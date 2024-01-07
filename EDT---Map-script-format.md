@@ -52,10 +52,10 @@ The entity list for current map can be dumped to a file with `sc_dump`.
 	{}
 }
 ```
-* #base optionally specifies the parent config to inherit values from. The path is relative to the current file. Think of it as copying elements from the parent to this file, with this file taking precedence if property names clash. Multiple levels of nesting are allowed.
 * config is the root element and is required. It can contain properties and other sub-elements.
 * elements inside config are optional
-* base configs may use entity_base_* instead of entity in order to not collide with other edt's entity modifications when merging the files.
+* #base optionally specifies the parent config to inherit values from. The path is relative to the current file. Think of it as copying elements from the parent to this file, with this file taking precedence if property names clash. Multiple levels of nesting are allowed.
+* base configs may use "base" subsection naming. E.g. `entity_base_mybaseconfig` instead of `entity`. This is especially useful when using #if conditions or for entity edits. When multiple keyvalue files get merged together, they would get "corrupted" due to merging of identical key names from both files.
 
 ### Regex
 By putting a value between forward slashes, you can create a regex match. This uses sourcemod's internal regex extension, that is PCRE.
