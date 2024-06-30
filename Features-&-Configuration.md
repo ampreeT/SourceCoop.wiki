@@ -220,6 +220,8 @@ You can [compile SourceCoop](Developing) customizing your own build if needed.
 
 `sc_clear` - Clear persisted equipment and equip players with the map defaults. Does not remove saved files.
 
+#### Player commands
+`/coopmenu` Displays the coop menu.  
 
 # Addons
 Since not everyone may enjoy all the extra functionality this project provides, or wants to use their own solutions, we've split some functionality into separate, modular plugins.
