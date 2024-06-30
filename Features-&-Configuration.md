@@ -20,7 +20,7 @@ Some crash-fixes and patches are always applied as long as the plugin is running
 * Smaller tweaks for improved overall experience
 
 #### Togglable coop features
-Syntax: `sourcecoop_ft <FEATURE> <1/0>`
+Syntax: `sc_ft <FEATURE> <1/0>`
 
 These on/off switches are usually configured per map in edt configs. Server configuration is optional and could negatively affect some maps.  
 A collection of these commands can simply be put in server.cfg, which will load on each map-change and override the map's default configuration.
