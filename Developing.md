@@ -5,7 +5,7 @@
 ## Setting up SourceCoop
 * Grab the latest development build from Github Actions tab.
 * Install it normally as you would a regular SourceCoop release (extract in the folder where gameinfo.txt is).
-* This ensures you get all the required files in the correct places.
+* This ensures you get all the required files in correct places.
 
 ## Editing source code using Visual Studio Code (recommended)
 * Install [VSCode](https://code.visualstudio.com/)
@@ -15,23 +15,27 @@
 * Edit the extension settings
   * Sourcepawn: Output Directory Path  
   _Example:_ `...\Black Mesa Dedicated Server\bms\addons\sourcemod\plugins/`
-  * Sourcepawn: Sourcemod Home  
+  * Source Pawn Language Server: Include Directories  
   _Example:_ `...\Black Mesa Dedicated Server\bms\addons\sourcemod\scripting\include`
-  * Sourcepawn: Spcomp Path  
+  * Source Pawn Language Server > Compiler: Path  
   _Example:_ `...\Black Mesa Dedicated Server\bms\addons\sourcemod\scripting\spcomp.exe`
-* Right click srccoop.sp and set it as main.
+* Compile `srccoop.sp`
 * Happy developing!
 
 ## Tips
-The game you are compiling for is set via SRCCOOP_* defines. The default is SRCCOOP_BLACKMESA.
+The game you are compiling for is set via SRCCOOP_* defines. The default is `SRCCOOP_BLACKMESA`.
 
-See scripting\include\srccoop.inc for how this is setup.
+See `scripting\include\srccoop.inc` for how this is setup.
+
+To start with a minimal build, pass `SRCCOOP_CUSTOM_COMPILE=1`. This allows you to cherry pick individual features. A game definition should still be passed if possible, as some behavior may change depending on the game you compiled for.
+
+`NO_DEBUG=1` may be passed to deactivate all debug logging functionality, as is done in release builds.
 
 In VSCode you can edit the compiler arguments in your .code-workspace like so:
 ```
 {
 	"settings": {
-		"sourcepawn.compilerArguments": [
+		"SourcePawnLanguageServer.compiler.arguments": [
 			// "NO_DEBUG=1",
 			"SRCCOOP_HL2DM=1",
 			"-O2",

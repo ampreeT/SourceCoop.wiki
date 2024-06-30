@@ -135,7 +135,7 @@ The #else block is optional.
 }
 ```
 
-**Conditions:**
+#### Available conditions
 | Condition | Description |
 |-----------|-------------|
 | globalstate | Tests whether the given engine global state is currently active |
@@ -145,6 +145,22 @@ The #else block is optional.
 To negate the condition, add `!` in front of it.
 
 When a condition is not found, the "define" list is searched. If the condition is not even found in defines, the result will be false.
+
+### Context flags
+Some sections allow you to specify custom flags inside their key-values, making it possible to give the plugin extra context on how the given value should be processed. These are called context flags.
+
+#### Format
+
+Context flags are simple characters in a row at the beginning of a value.
+
+They are prefixed with ~ (tilda) and end with a space, followed by the actual value. 
+
+*If a ~ character is needed at the beginning of the value, double tilda "~~etc" can be used instead.*
+
+#### Example
+
+"**~fd value**" translates to context flags [**f**, **d**] and value "**value**"
+
 
 ## Sections
 ### Config
@@ -173,7 +189,10 @@ Sets up enabled plugin [features](Features-&-Configuration) for the map. Usually
 
 ### Config➡️Define
 
-Sets up defines, which consist of a name and value (like convars). Usually setup in base configs and overridden in map config as a form of communication between the two.
+Sets up defines, which consist of a name and value (like convars).
+
+Usually setup in base configs and overridden in map config as a form of communication between the two.
+
 For example, the base config can do a specific action, only if the define is set to 1. The map config can override the define to 0 to prevent the action.
 
 **Example - base/pizza_base.edt:**
@@ -211,13 +230,50 @@ For example, the base config can do a specific action, only if the define is set
 ```
 
 ### Config➡️Console
-Lets you setup server console variables (convars) for the map. They are loaded before any server configs and will be reverted to their default value after the map ends.
+Lets you setup server console variables (convars) for the map.
+They are, by default, applied before any server configs and are reverted to their default value after the map ends.
 
-**Example - enable item spawn effects:**
+#### Context flags
+| Flag | Description |
+|------|-------------|
+| H | Hides the convar (unavailable to console access, unless using sm_cvar) |
+| L | Late convars are set after server configs (thus overriding them) |
+| F | Forces the convar value throughout the duration of the map |
+
+#### Examples
+
+- Enable item spawn effects by default
 ```
 "console"
 {
+	// won't stick if server.cfg also sets this convar
 	"sv_mp_spawneffect_item" "1"
+}
+```
+- Override server setting for mp_flashlight
+```
+"console"
+{
+	// will override server.cfg
+	"mp_flashlight" "~L 1"
+}
+```
+
+### Config➡️Client Console
+Lets you setup console variables (convars) for the map that will be sent to players.
+
+#### Context flags
+| Flag | Description |
+|------|-------------|
+| S | Applied every time the player spawns (as opposed to first join) |
+
+#### Examples
+
+- Turn off drawing flashlights from other players
+```
+"client_console"
+{
+	"r_flashlight_3rd_draw" "0"
 }
 ```
 
@@ -490,7 +546,7 @@ Allows adding, removing or modifying the matched entities' outputs.
 |----------|--------|------|-------------|:----------:|:-----:|---------|
 | use_map_spawnpoint | core | bool | Add spawn point from map as the first checkpoint (currently just info_player_start). | | | 0 |
 | use_map_autosave | core | bool | Add autosave from map as checkpoints (currently just trigger_autosave). | | | 0 |
-| strict_order | core | bool | Whether checkpoints must activate in the same order as defined. Not applicable if using use_map_autosave. | | | 1 |
+| strict_order | core | bool | 1 = Checkpoints are specified in order of progression. Activation of one will also mark all preceding unactivated checkpoints as activated. Not applicable if using use_map_autosave. <br/>0 = Checkpoints are not ordered. Any checkpoint can become active at any time (once). | | | 1 |
 | respawn_on_logic_autosave | core | bool | Whether to respawn players on logic_autosave in survival mode. | | | 1 |
 
 #### Config➡️Checkpoint➡️*Checkpoint name*
@@ -499,12 +555,13 @@ Allows adding, removing or modifying the matched entities' outputs.
 |----------|--------|------|-------------|:----------:|:-----:|---------|
 | origin | core | vector | Destination location | | | 0 0 0 |
 | angles | core | vector | Destination orientation | | | 0 0 0 |
-| triggerid | core | string | Entity which activates this checkpoint with an output. Accepts targetname or hammerid. | | | |
+| triggerid | core | string | Entity which activates this checkpoint with its output. Accepts targetname or hammerid. | | | |
 | output | core | string | Output from the trigger entity which activates this checkpoint. | | | |
 | delay | core | float | Delays the checkpoint activation, in seconds. | | | 0 |
-| followid | core | string | Set to move the checkpoint with an entity. If set, origin and angles become relative to the entity. Accepts targetname or hammerid. | | | |
+| followid | core | string | Set to move the checkpoint with an entity. If set, origin and angles become relative to the center of this entity. If the entity is deleted, its last known position is used. Accepts targetname or hammerid. | | | |
 | touchid  | core | string | Entity which activates this checkpoint when touched by a player. Accepts targetname or hammerid. | | | |
-| portal | core | vector | Location of the portal teleporter to spawn when this checkpoint becomes active. | | | |
+| portal | core | vector | Location of a portal teleporter to spawn when this checkpoint becomes active. Portals always teleport players to active checkpoint and do not despawn (except when multiple occupy same space). They are configurable in `gamedata/srccoop_config.games.txt` | ✔️ | | |
+| spawn | core | bool | By setting 0, you can create portal-only checkpoints - players will not spawn here and have to use portals instead to teleport. | | | 1 |
 | bringall | core | bool | Teleport all players here upon activation. | | | 0 |
 | bringall_radius | core | float | Maximum range from the destination a player is allowed to be in order to not be teleported by bringall. | | | 0 |
 | respawn | core | bool | Respawn dead players when activated in survival mode? | | | 0 |
@@ -529,6 +586,6 @@ Allows adding, removing or modifying the matched entities' outputs.
 	}
 }
 ```
-> Checkpoints without a way to activate are assumed to be initial spawn points and will activate on start.
+> Checkpoints without a way to activate are assumed to be initial spawn points and will start activated.
 
 > Checkpoint names can be anything descriptive, they are unused at the moment.
