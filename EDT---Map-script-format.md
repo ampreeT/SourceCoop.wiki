@@ -19,7 +19,7 @@ EDTs are searched at locations in this order:
 1. sourcemod/data/srccoop/mapname.edt
 2. maps/mapname.edt (This location can also be loaded from inside the bsp, therefore enabling embedded configs)
 
-> If you're adding a new edt, it's recommended to start with the included [samples](../blob/master/data/srccoop/samples/).
+> If you're adding a new edt, it's recommended to start with the included [samples](../blob/master/edt/common/samples/).
 
 ### Dumping map entities
 The entity list for current map can be dumped to a file with `sc_dump`.
