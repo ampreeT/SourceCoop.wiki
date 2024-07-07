@@ -296,6 +296,7 @@ Sets up the state and items players spawn with.
 ```
 "equipment"
 {
+        // Found entities are added as spawn items by their classname and removed from map
 	"lookup"
 	{
 		"targetname" "items_at_start"
