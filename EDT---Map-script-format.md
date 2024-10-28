@@ -280,10 +280,19 @@ Lets you setup console variables (convars) for the map that will be sent to play
 ### Config➡️Equipment
 Sets up the state and items players spawn with.
 
+| Property | Plugin | Type | Description | Repeatable | Default |
+|----------|--------|------|-------------|:----------:|---------|
+| health | core | int | Spawn health | | -1 |
+| armor | core | int | Spawn armor (suit) | | -1 |
+| item | core | string | Classname of item to equip | ✔️ | |
+| defaults | core | bool | Allow the game to equip players with its defaults | | 0 |
+| lookup | core | subsection | Imports equipment from map entities. Uses identical matching rules as in the entity section. Matched entities are imported by their classname and removed from the map. | ✔️ | |
+
 **Example - Spawn with crowbar, mp5, 70 hp and 15 suit:**
 ```
 "equipment"
 {
+	"defaults" "0"
 	"item" "item_weapon_crowbar"
 	"item" "item_weapon_mp5"
 	"item" "item_suit"
@@ -296,15 +305,12 @@ Sets up the state and items players spawn with.
 ```
 "equipment"
 {
-        // Found entities are added as spawn items by their classname and removed from map
 	"lookup"
 	{
 		"targetname" "items_at_start"
 	}
 }
 ```
-
-> Note: Spawning with default MP equipment is controlled by enabled features.
 
 ### Config➡️Entity
 This section allows modifying map's entities before the level starts. Modifications are processed sequentially, so for example if you add a prop entity, then remove all props, your prop will be removed too.
@@ -353,22 +359,34 @@ alt: `edit`
 
 Modifies entities with matching properties. Additional properties narrow down the filter. Supports regex in key and value.
 
-##### Add
-alt: `create`, `replace`, `set`
+##### ➡️ Set
 
-Adds properties to the entity. Replaces existing.
+Udates or adds an entity property if missing, never adding duplicates. 
 
-##### Remove
+This is the preferable choice for most occasions (vs add/replace).
+
+##### ➡️ Add
+alt: `create`
+
+Adds properties to the entity. Does not check for duplicate properties.
+
+##### ➡️ Replace
+
+Updates existing properties, never creating new ones.
+
+##### ➡️ Remove
 alt: `delete`
 
-Removes properties from the entity. Only the key is matched, the value can be left empty.
+Removes properties from the entity.
+- if the value is empty `""`, only the key is matched
+- if the value is specified, both the key and value are matched
 
 **Example - make a changelevel entity stay enabled:**
 ```
 "modify"
 {
 	"targetname" "c1a4a_c1a4b_transition"
-	"add"
+	"set"
 	{
 		"StartDisabled" "0"
 	}
@@ -446,9 +464,9 @@ Create a "box" model for this entity. This uses a workaround that runs after the
 #### Config➡️Entity➡️M/A➡️Flags
 Removes or adds specific flags.
 
-> Tip: to get a spawnflag's number in hammer, make it the only one selected, then turn off smart edit.
+> Tip: to get a spawnflag's number in Hammer, make it the only one selected, then turn off smart edit.
 
-**Example - add num. 2048 and remove num. 1 spawnflags:**
+**Example - add num. 2048 and remove num. 1, 2 spawnflags:**
 ```
 "flags"
 {
@@ -456,6 +474,7 @@ Removes or adds specific flags.
 	{
 		"add" "2048"
 		"remove" "1"
+		"remove" "2"
 	}
 }
 ```
@@ -547,25 +566,32 @@ Allows adding, removing or modifying the matched entities' outputs.
 |----------|--------|------|-------------|:----------:|:-----:|---------|
 | use_map_spawnpoint | core | bool | Add spawn point from map as the first checkpoint (currently just info_player_start). | | | 0 |
 | use_map_autosave | core | bool | Add autosave from map as checkpoints (currently just trigger_autosave). | | | 0 |
-| strict_order | core | bool | 1 = Checkpoints are specified in order of progression. Activation of one will also mark all preceding unactivated checkpoints as activated. Not applicable if using use_map_autosave. <br/>0 = Checkpoints are not ordered. Any checkpoint can become active at any time (once). | | | 1 |
+| strict_order | core | bool | `1` = Checkpoints are specified in order of progression. Activation of one will also mark all preceding unactivated checkpoints as activated. Not applicable if using use_map_autosave. <br/>`0` = Checkpoints are not ordered. Any checkpoint can become active at any time (once). | | | 1 |
 | respawn_on_logic_autosave | core | bool | Whether to respawn players on logic_autosave in survival mode. | | | 1 |
 
 #### Config➡️Checkpoint➡️*Checkpoint name*
 
 | Property | Plugin | Type | Description | Repeatable | Regex | Default |
-|----------|--------|------|-------------|:----------:|:-----:|---------|
+|----------|--------|------|:-----------:|:----------:|:-----:|---------|
+|||| :: **Teleport target** ::||||
 | origin | core | vector | Destination location | | | 0 0 0 |
 | angles | core | vector | Destination orientation | | | 0 0 0 |
+| followid | core | string | Set to move the checkpoint with an entity. If set, origin and angles become relative to the center of this entity. If the entity is deleted, its last known position is used. Accepts targetname or hammerid. | | | |
+|||| :: **Triggers** ::||||
 | triggerid | core | string | Entity which activates this checkpoint with its output. Accepts targetname or hammerid. | | | |
 | output | core | string | Output from the trigger entity which activates this checkpoint. | | | |
-| delay | core | float | Delays the checkpoint activation, in seconds. | | | 0 |
-| followid | core | string | Set to move the checkpoint with an entity. If set, origin and angles become relative to the center of this entity. If the entity is deleted, its last known position is used. Accepts targetname or hammerid. | | | |
 | touchid  | core | string | Entity which activates this checkpoint when touched by a player. Accepts targetname or hammerid. | | | |
-| portal | core | vector | Location of a portal teleporter to spawn when this checkpoint becomes active. Portals always teleport players to active checkpoint and do not despawn (except when multiple occupy same space). They are configurable in `gamedata/srccoop_config.games.txt` | ✔️ | | |
-| spawn | core | bool | By setting 0, you can create portal-only checkpoints - players will not spawn here and have to use portals instead to teleport. | | | 1 |
+| radius | core | float | Min unobstructed distance from destination to any player needed for this checkpoint to self-activate (0 = Disabled)  | | | 0 |
+|||| :: **Activation** ::||||
+| delay | core | float | Delays the checkpoint activation, in seconds. | | | 0 |
 | bringall | core | bool | Teleport all players here upon activation. | | | 0 |
-| bringall_radius | core | float | Maximum range from the destination a player is allowed to be in order to not be teleported by bringall. | | | 0 |
+| bringall_radius | core | float | Bringall exclusion zone (Maximum range from the destination a player is allowed to be in order to not be teleported by bringall.) | | | 0 |
+| portal | core | vector | Location of a portal teleporter to spawn when this checkpoint becomes active. Portals always teleport players to active checkpoint and do not despawn (except when multiple occupy same space). They are configurable in `gamedata/srccoop_config.games.txt` | ✔️ | | |
 | respawn | core | bool | Respawn dead players when activated in survival mode? | | | 0 |
+|||| :: **Other options** ::||||
+| spawn | core | bool | By setting 0, you can create portal-only checkpoints - players will not spawn here and have to use portals instead to teleport. | | | 1 |
+
+
 
 **Example - add spawn point and 1 checkpoint, in addition to any checkpoints imported from map:**
 ```
@@ -587,6 +613,6 @@ Allows adding, removing or modifying the matched entities' outputs.
 	}
 }
 ```
-> Checkpoints without a way to activate are assumed to be initial spawn points and will start activated.
+> Checkpoints without a trigger are assumed to be initial spawn points and will start activated.
 
 > Checkpoint names can be anything descriptive, they are unused at the moment.

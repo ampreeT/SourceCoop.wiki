@@ -25,34 +25,29 @@ Syntax: `sc_ft <FEATURE> <1/0>`
 These on/off switches are usually configured per map in edt configs. Server configuration is optional and could negatively affect some maps.  
 A collection of these commands can simply be put in server.cfg, which will load on each map-change and override the map's default configuration.
 
-> `FIRSTPERSON_DEATHCAM` Re-Enables first person death camera.  
+> `FIRSTPERSON_DEATHCAM` Re-Enables first person death camera.
 
-> `HEV_SOUNDS` Re-Enables HEV sounds  
+> `HEV_SOUNDS` Re-Enables HEV sounds
 
-> `INSTANCE_ITEMS` Instances pickup items and weapons for each player. They disappear once picked up, and 'respawn' along with the player.  
+> `INSTANCE_ITEMS` Instances pickup items and weapons for each player. They disappear once picked up, and 'respawn' along with the player.
 
-> `INSTANCE_ITEMS_NORESET` If enabled, won't 'respawn' picked up items after death.  
+> `INSTANCE_ITEMS_NORESET` If enabled, won't 'respawn' picked up items after death.
 
-> `KEEP_EQUIPMENT` Makes players spawn with previously picked up equipment (suit, weapons). Global for all players.  
+> `KEEP_EQUIPMENT` Makes players spawn with previously picked up equipment (suit, weapons). Global for all players.
 
-> `STRIP_DEFAULT_EQUIPMENT` Removes default multiplayer equipment.
+> `DISABLE_CANISTER_DROPS` Disables the drops when players die in multiplayer.
 
-> `STRIP_DEFAULT_EQUIPMENT_KEEPSUIT`  
+> `NOBLOCK` Prevents player-player collisions (needs mp_teamplay 1 for smoothness). Disables tele-fragging.
 
-> `DISABLE_CANISTER_DROPS` Disables the drops when players die in multiplayer
+> `SHOW_WELCOME_MESSAGE` Shows players a greeting message with basic plugin info.
 
-> `NO_TELEFRAGGING` Prevents teleporting props and players from slaying other players.  
-
-> `NOBLOCK` Prevents player-player collisions. (Needs mp_teamplay 1 for smoothness)  
-
-> `SHOW_WELCOME_MESSAGE` Shows players a greeting message with basic plugin info.  
-
-> `AUTODETECT_MAP_END` Detects commonly used commands for ending singleplayer maps from point_clientcommand and point_servercommand entities and changes the map. At first, checks if sourcecoop_homemap is set (see below), then checks if nextmap is set. If none are set, the map is not changed. Recommended to keep enabled.  
+> `AUTODETECT_MAP_END` Detects commonly used commands for ending singleplayer maps from point_clientcommand and point_servercommand entities and changes the map. At first, checks if sourcecoop_homemap is set (see below), then checks if nextmap is set. If none are set, the map is not changed. Recommended to keep enabled.
 
 > `CHANGELEVEL_FX` Show visual effects (spawn particles) at level change locations.
 
-> `TRANSFER_PLAYER_STATE` Enables player persistence through level changes. Currently, players will carry over their equipment, hp and suit charge
-for the first spawn point (checkpoint) in the map. Afterwards, the default map equipment is used. 
+> `TRANSFER_PLAYER_STATE` Enables player persistence through level changes. Currently, players will carry over their equipment, hp and suit charge for the first spawn point (checkpoint) in the map. Afterwards, the default map equipment is used.
+
+> `SP_WEAPONS` Enables singleplayer variants of weapons (Crossbow, 357, Gauss).
 
 #### Configuration convars
 Intended to be modified by servers in server.cfg.
@@ -93,7 +88,25 @@ Intended to be modified by servers in server.cfg.
 > `sourcecoop_survival_spawn_timeout` Number of seconds after the map starts (after initial timer) to allow spawning in, or -1 for no time limit. Do not use too low values so players have some time to join in.  
 > Default: -1
 
-> `sourcecoop_debug` Sets debug log locations. Only available if plugin has been compiled with debugging enabled.  
+> `sourcecoop_default_config` Default edt file, relative to game folder. This file is copied when starting a map with missing config as *`<sourcecoop_default_config_dest>/<mapname>.edt`*. Useful for rapid development, or to enforce sourcecoop on all maps on the server.  
+> Default: 
+
+> `sourcecoop_default_config_dest` Destination folder for sourcecoop_default_config, relative to game folder. Must be a one of edt scan paths!  
+> Default: maps
+
+> `sc_killfeed` Controls the display of the kill feed (`0`: disabled, `1`: chat, `2`: hud). If set to `2`, then the plugin will spawn in fake clients to display on the kill feed.  
+> Default: 2
+
+> `sc_killfeed_player_kills` Controls display of player kills on the kill feed (`0`: hide, `1`: players, `2`: entities).  
+> Default: 2
+
+> `sc_killfeed_entity_kills` Controls display of entity kills on the kill feed (`0`: hide, `1`: players, `2`: entities).  
+> Default: 2
+
+> `sc_killfeed_suicides` Controls display of suicides on the kill feed (`0`: hide, `1`: players, `2`: entities).  
+> Default: 2
+
+> `sourcecoop_debug` Sets debug log destinations. Only available if plugin has been compiled with debugging enabled.  
 > Default: 0
 
 > `sourcecoop_debug_parts` Selects additional information included in debug logs. Only available if plugin has been compiled with debugging enabled.  
@@ -164,37 +177,40 @@ You can [compile SourceCoop](Developing) customizing your own build if needed.
 | ENTPATCH_POINT_SERVERCOMMAND_CHANGELEVEL | Integrates point_servercommand induced mapchanges |
 | ENTPATCH_ENV_ZOOM | Multiplayer support for env_zoom |
 | ENTPATCH_ENV_CREDITS | Fixes env_credits |
+| ENTPATCH_ENV_INTROCREDITS | Fixes env_introcredits (Black Mesa only) |
 | ENTPATCH_ENV_SPRITE | Fixes m_flGlowProxySize out of bounds console spam |
 | ENTPATCH_AI_SCRIPT_CONDITIONS | Fixes ai_script_conditions |
+| ENTPATCH_LAGCOMP_POSE_PARAMS | Fixes faulty lag compensation resetting npc's pose parameters on shots (Black Mesa only) |
 | ENTPATCH_FUNC_ROTATING | Fixes func_rotating entity's "Bad SetLocalAngles" error |
 | ENTPATCH_PLAYER_LOADSAVED | Multiplayer support for player_loadsaved (kill + screenfade) |
 | ENTPATCH_LOGIC_AUTOSAVE_SURVIVAL_RESPAWN | Allows adapting logic_autosave for survival respawns |
 | ENTPATCH_GAME_END | Integrates game_end induced mapchanges |
-| ENTPATCH_FIND_NAMED_ENTITY | Scripted scenes filter for all players |
+| ENTPATCH_NPC_DIALOGUE | Various fixes for NPC speech (Scripted scenes, response system, ..) |
 | ENTPATCH_REMOVE_BONE_FOLLOWERS | Deletes selected NPC's (Gargantua) bone followers to increase multiplayer server perf |
 | ENTPATCH_WEAPON_MODELS | Fixes NPCs not being able to shoot with anything but the shotgun |
 | ENTPATCH_PLAYER_ALLY | Fixes friendly NPCs not triggering 'player ally only' triggers |
-| ENTPATCH_RELATION_TYPE | Fixes scientists NPC crash when seeing a non-friendly |
-| ENTPATCH_PLAYER_COMPANION | npc_human_scientist*, npc_human_security crash fix |
 | ENTPATCH_GOALENTITY_RESOLVENAMES | Fixes ai_goal_* for multiplayer |
 | ENTPATCH_GOAL_LEAD | Fixes ai_goal_lead for multiplayer |
 | ENTPATCH_SETPLAYERAVOIDSTATE | Fixes NPCs not pushing players away from their scripted path, resulting in stuckage |
 | ENTPATCH_NPC_SLEEP | Multiplayer support for NPC sleep states |
-| ENTPATCH_BM_XENTURRET | Fixes XenTurret NPC crash. Swaps to model with removed clientside particles. |
+| ENTPATCH_NPC_THINK_LOCALPLAYER | General fix for variety of NPC functionality and crashes. (Pre-selects the local player entity on NPC think on best effort basis.) Requires GAMEPATCH_UTIL_GETLOCALPLAYER. |
+| ENTPATCH_BM_XENTURRET | Swaps XenTurret models with removed clientside particles + adds it as a downloadable |
 | ENTPATCH_BM_ICHTHYOSAUR | Fixes Ichtyosair NPC crash |
 | ENTPATCH_BM_GARGANTUA | Fixes Gargantua's ChasePlayer/ChaseEnd inputs. Switches to SOLID_BBOX for collisions (workaround for removed bone followers) |
-| ENTPATCH_BM_HOUNDEYE | Fixes Houndeye crash |
-| ENTPATCH_BM_GONARCH | Fixes Gonarch crash |
-| ENTPATCH_BM_NIHILANTH | Fixes Nihilanth crash |
 | ENTPATCH_BM_PUFFBALLFUNGUS | Fixes npc_puffballfungus TakeDamage crash |
 | ENTPATCH_BM_TRIPMINE_COLORS | Fixes map-placed tripmines not having the proper color with mp_teamplay 1 |
 | ENTPATCH_BM_LAV | Fixes client crash seen in bm_c2a5g related to LAV npc |
-| ENTPATCH_BM_PROP_CHARGERS | not implemented |
+| ENTPATCH_BM_TRIPMINE_COLORS | Fixes wrong tripmine laser colors when teamplay is enabled |
+| ENTPATCH_BM_PROP_CHARGERS | Multiplayer support for prop_radiation_charger and prop_hev_charger (Xen recharge crystals) |
 | ENTPATCH_BM_MISC_MARIONETTIST | misc_marionettist multiplayer support |
 | ENTPATCH_BM_MUSIC_TRACK | music_track multiplayer support |
+| ENTPATCH_BM_SNARK_NEST | Prevents the snark nest from cyclically bursting (This is needed because item respawn time is set to 0 by instancing) |
+| ENTPATCH_BM_SP_WEAPONS | Single-player functionality patches for weapons (Crossbow, 357, Gauss) |
+| ENTPATCH_BM_DISSOLVE | Prevents the dissolve function from removing player entities |
 | ENTPATCH_FUNC_TRACKAUTOCHANGE | Prevents track from being blocked by players and forced to go back down |
 | ENTPATCH_FUNC_TRACKTRAIN | Prevents trains from being blocked by players |
-| PLAYERPATCH_SETSUITUPDATE | Fixes suit sounds |
+| ENTPATCH_NPC_RUNTASK | General fix for variety of NPC functionality and crashes. Requires GAMEPATCH_UTIL_GETLOCALPLAYER. |
+| PLAYERPATCH_SUIT_SOUNDS | Fixes suit (HEV) sounds |
 | PLAYERPATCH_PICKUP_FORCEPLAYERTODROPTHISOBJECT | Fixes a crash on Pickup_ForcePlayerToDropThisObject |
 | PLAYERPATCH_SERVERSIDE_RAGDOLLS | Forces server-side player ragdolls |
 | PLAYERPATCH_RESTORE_MP_FORCERESPAWN | Restores mp_forcerespawn functionality, allowing the player to stay dead (for revives)  |
@@ -202,10 +218,13 @@ You can [compile SourceCoop](Developing) customizing your own build if needed.
 | PLAYERPATCH_FINDLADDER | Fixes mounting ladders with many players nearby |
 | GAMEPATCH_UTIL_GETLOCALPLAYER | Overrides UTIL_GetLocalPlayer. Required for many AI crash-fixes. |
 | GAMEPATCH_IS_MULTIPLAYER | Overrides CMultiplayRules::IsMultiplayer. Required for player fixes and spawning items with physics. |
+| GAMEPATCH_PREDICTED_EFFECTS | Fixes missing NPC damage effects (and possibly some others) |
 | GAMEPATCH_BLOCK_RESTOREWORLD | Blocks gamerules resetting the world on 'round start' |
 | GAMEPATCH_BLOCK_RESPAWNPLAYERS | Blocks gamerules respawning players on 'round start' |
+| GAMEPATCH_BLOCK_ANNOUNCER | Blocks default game announcer |
 | GAMEPATCH_ALLOW_FLASHLIGHT | Re-Enables flashlight, so it can be toggled with mp_flashlight convar |
 | GAMEPATCH_TEAMSELECT_UI | For games that have team-select UI, enables convar sourcecoop_disable_teamselect |
+| GAMEPATCH_BM_GRAVITY | Prevents BM MP gamerules from overriding sv_gravity |
 
 
 ## Commands
@@ -219,6 +238,36 @@ You can [compile SourceCoop](Developing) customizing your own build if needed.
 `sc_load <filename>` - Imports saved data from file and attempts to equip each player (if they were present when the data was saved).
 
 `sc_clear` - Clear persisted equipment and equip players with the map defaults. Does not remove saved files.
+
+`sc_mkconfigs` - Creates default SourceCoop configs for maps found in the maps directory, which are missing one.  
+Note: Please disable \"SlowScriptTimeout\" in SourceMod core.cfg beforehand as this could run for long time! (Restart required after editing)
+- Format: `sc_mkconfigs <MAPFILTER> [CONFIRM]`
+  - MAPFILTER:
+    - Filters the map names to include
+    - Use * for all
+    - Supports wildcards with * such as coop_*
+  - CONFIRM:
+    - [0 = dry run, 1 = live run]
+
+`sc_importconfigs` - Imports other formats of map configs into SourceCoop configs.  
+Note: Please disable \"SlowScriptTimeout\" in SourceMod core.cfg beforehand as this could run for long time! (Restart required after editing)
+- Format: `sc_importconfigs <TYPE> <MAPFILTER> <UPDATE> <CREATE> [CONFIRM]`
+  - TYPE:
+    - The type of configs to import
+    - stripper = Stripper:source
+  - MAPFILTER:
+    - Filters the map names to import
+    - Use * for all
+    - Supports wildcards with * such as coop_*
+  - UPDATE:
+    - 1 = allow updating SourceCoop configs that already exist
+    - 0 = skips existing configs
+  - CREATE:
+    - 1 = attempts to create default SourceCoop config for a map if it's missing
+    - 0 = prints a warning and skips if missing
+  - CONFIRM:
+    - 0 = dry run
+    - 1 = live run
 
 #### Player commands
 `/coopmenu` Displays the coop menu.  
