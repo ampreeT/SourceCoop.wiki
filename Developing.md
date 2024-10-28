@@ -1,12 +1,12 @@
 ## Prerequisites
 * The game's `Dedicated server` installed (directly via Steam or SteamCMD).
-* Recommended versions of Metamod:Source and Sourcemod installed.
+* Recommended versions of Metamod:Source and SourceMod installed.
 
 ## Setting up SourceCoop
 * Grab latest build under `master` branch from Github Actions tab.
-* Extract it in the game root - where gameinfo.txt is located. (Just as a regular SourceCoop release)
-* This ensures you get all the required files in correct places.
-  * Game assets are placed under the game root and sourcemod associated files under its root (gameroot/addons/sourcemod)
+* Extract it in the game root - where gameinfo.txt is located.
+* This ensures you get all required files in correct places.
+  * Game assets are placed under the game root and SourceMod associated files under its root.
 
 ## Editing source code using Visual Studio Code (recommended)
 * Install [VSCode](https://code.visualstudio.com/)
@@ -26,11 +26,9 @@
 ## Tips
 The game you are compiling for is set via SRCCOOP_* arguments passed to spcomp. The default is `SRCCOOP_BLACKMESA`.
 
-See `scripting\include\srccoop.inc` for how this is setup.
-
-> To start with a minimal build, pass `SRCCOOP_CUSTOM_COMPILE=1`. This allows you to cherry pick individual features. A game definition still needs to be passed, as some constants/behavior may differ depending on the game you compiled for.
-
-> `NO_DEBUG=1` may be passed to deactivate all debug logging functionality, as is done in release builds.
+- See `scripting\include\srccoop.inc` for how this is setup.
+- To start with a minimal build, pass `SRCCOOP_CUSTOM_COMPILE=1`. This allows you to cherry pick individual features. A game definition still needs to be passed, as some constants/behavior may differ depending on the game you compiled for.
+- `NO_DEBUG=1` may be passed to deactivate all debug logging functionality, as is done in release builds.
 
 In VSCode you can edit the compiler arguments in your .code-workspace like so:
 ```
