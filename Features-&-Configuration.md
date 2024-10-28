@@ -306,6 +306,8 @@ As the name indicates, provides specific voting functionality via coop menu and 
 Plays a confirmation sound after killing a NPC.  
 
 Killsounds can be individually toggled in coop menu, which is saved in cookies. The default can be set by convar `sourcecoop_ks_default`.
+##### ConVars
+`sourcecoop_ks_default` default: "0", Sets the default setting of the killsounds player preference.
 
 ##
 ### Difficulty
