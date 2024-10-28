@@ -108,7 +108,6 @@ Any model can be used for NPCs by specifying the `custommodel` property on the e
 ## Known issues
 * env_screenoverlay shows to all players once activated
 * player_speedmod with suppress HUD flag breaks the HUD
-* Xen suit/gluon chargers do not work
 * Do not set GameEndAlly on NPCs
 * Some entities with "loop move sound" set never stop playing the sound
 * Anything else listed under Issues.
