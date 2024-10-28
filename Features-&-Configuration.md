@@ -6,10 +6,10 @@ Some crash-fixes and patches are always applied as long as the plugin is running
 
 #### Overview
 
-* Re-enabled SP functionality (prop pickup, sprinting, suit sounds, ...)
+* Re-enabled single-player functionality (prop pickup, sprinting, suit sounds, weapons, ...)
 * Entity adaptations for multiplayer
-* Custom mapchange handling, supporting campaigns
-* Expansive map oriented configuration setup with equipment, entity fixes, checkpoints, etc
+* Custom mapchange handling supporting campaigns
+* Expansive map oriented configuration setup with equipment, entity fixes, checkpoints and so on
 * Map start and mapchange timers
 * Delayed map intros
 * Survival mode with revives
@@ -91,7 +91,7 @@ Intended to be modified by servers in server.cfg.
 > `sourcecoop_default_config` Default edt file, relative to game folder. This file is copied when starting a map with missing config as *`<sourcecoop_default_config_dest>/<mapname>.edt`*. Useful for rapid development, or to enforce sourcecoop on all maps on the server.  
 > Default: 
 
-> `sourcecoop_default_config_dest` Destination folder for sourcecoop_default_config, relative to game folder. Must be a one of edt scan paths!  
+> `sourcecoop_default_config_dest` Destination folder for sourcecoop_default_config, relative to game folder. Must be one of edt scan paths!  
 > Default: maps
 
 > `sc_killfeed` Controls the display of the kill feed (`0`: disabled, `1`: chat, `2`: hud). If set to `2`, then the plugin will spawn in fake clients to display on the kill feed.  
@@ -115,7 +115,7 @@ Intended to be modified by servers in server.cfg.
 ## Game resource configuration
 All game resources used by the plugins (materials, sounds, particles) and related properties are externalized to this config file:
 
-> `addons/sourcemod/gamedata/srccoop_config.games.txt`
+* `addons/sourcemod/gamedata/srccoop_config.games.txt`
 
 Keep in mind this file will be overwritten when updating.
 
@@ -160,7 +160,7 @@ As it is a SourceMod gamedata file, a standard mechanism exist to prevent overwr
 ## Compile time feature switches
 These are selected at compile time. Each game may have a different set of enabled features / patches.
 SourceCoop ships with the majority enabled, where applicable.  
-You can [compile SourceCoop](Developing) customizing your own build if needed.
+You can [compile SourceCoop](Developing), customizing your own build if needed.
 
 | Define | Description |
 |----------|--------|
@@ -219,8 +219,8 @@ You can [compile SourceCoop](Developing) customizing your own build if needed.
 | GAMEPATCH_UTIL_GETLOCALPLAYER | Overrides UTIL_GetLocalPlayer. Required for many AI crash-fixes. |
 | GAMEPATCH_IS_MULTIPLAYER | Overrides CMultiplayRules::IsMultiplayer. Required for player fixes and spawning items with physics. |
 | GAMEPATCH_PREDICTED_EFFECTS | Fixes missing NPC damage effects (and possibly some others) |
-| GAMEPATCH_BLOCK_RESTOREWORLD | Blocks gamerules resetting the world on 'round start' |
-| GAMEPATCH_BLOCK_RESPAWNPLAYERS | Blocks gamerules respawning players on 'round start' |
+| GAMEPATCH_BLOCK_RESTOREWORLD | Blocks gamerules resetting the world on round start |
+| GAMEPATCH_BLOCK_RESPAWNPLAYERS | Blocks gamerules respawning players on round start |
 | GAMEPATCH_BLOCK_ANNOUNCER | Blocks default game announcer |
 | GAMEPATCH_ALLOW_FLASHLIGHT | Re-Enables flashlight, so it can be toggled with mp_flashlight convar |
 | GAMEPATCH_TEAMSELECT_UI | For games that have team-select UI, enables convar sourcecoop_disable_teamselect |
@@ -282,9 +282,7 @@ Enables thirdperson via `!thirdperson` chat command, `thirdperson` command or co
 
 ##
 ### Scoring
-Gives players score for killing NPCs in the scoreboard and shows who killed who.  
-
-Scoring display can be individually toggled in coop menu, which is saved in cookies. The default can be set by convar `sourcecoop_killfeed_default`.
+-Placeholder-
 
 ##
 ### Voting
@@ -348,10 +346,6 @@ Kicks players who are missing workshop maps with a custom message. Can be disabl
 Displays an overlay during the initial team select screen - by default the included SourceCoop logo.
 ##### ConVars
 `sourcecoop_logo_material` default "sourcecoop/landing_screen", .vmt and .vtf files under this name are automatically downloaded to players.
-
-##
-### Effects fix
-Client side damage effects fix for all weapons. Spawns missing blood particles. Respects `violence_ablood` and `violence_hblood` convars.
 
 ##
 ### FPD (First person death)
