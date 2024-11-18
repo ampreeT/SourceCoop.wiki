@@ -61,8 +61,11 @@ Intended to be modified by servers in server.cfg.
 > `sourcecoop_disable_teamselect` Whether to skip the team select screen and spawn in instantly.  
 > Default: 1
 
-> `sourcecoop_start_wait_period` The max number of seconds to wait since first player spawned in to start the map. The timer is skipped when all players enter the game.  
+> `sourcecoop_start_wait_period` The max number of seconds to wait since first player spawned in to start the map.  
 > Default: 15.0
+
+> `sourcecoop_start_wait_mode` <br>0 = The timer is not skipped (exceptions are maps without an intro_type or delayed outputs set).<br>1 = The timer is skipped when all players enter the game.<br>2 = The timer is skipped when player count matches the previous map's player count.  
+> Default: 2
 
 > `sourcecoop_end_wait_period` The max number of seconds to wait since first player triggered a changelevel. The timer speed increases each time a new player finishes the level.  
 > Default: 60.0
