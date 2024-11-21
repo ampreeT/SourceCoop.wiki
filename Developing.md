@@ -11,7 +11,7 @@
 ## Editing source code using Visual Studio Code (recommended)
 * Install [VSCode](https://code.visualstudio.com/)
 * Fork SourceCoop and open it as a folder in VSCode
-* Optionally add you server as a folder in your workspace
+* Optionally add your server as a folder in your workspace
 * Install `SourcePawn by Sarrus` extension from the marketplace
 * Edit the extension settings
   * Sourcepawn: Output Directory Path  
