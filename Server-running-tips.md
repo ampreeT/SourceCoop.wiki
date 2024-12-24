@@ -14,6 +14,9 @@ sv_always_run 0
 // disables map timelimit
 mp_timelimit 0
 
+// prevents the match from ending when a player has a high enough score
+mp_fraglimit 0
+
 // changes maps in empty server
 mp_mapcycle_empty_timeout_seconds 3600
 
